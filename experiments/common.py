@@ -1,4 +1,5 @@
-"""Shared helpers for the GPU experiments: model registry, data, questions, model loading, span alignment."""
+"""Shared helpers for the GPU experiments: model registry, data, questions, model loading, span alignment.
+torch is imported inside the model functions, so the data/question helpers work without it."""
 import gc
 import json
 import os
@@ -6,7 +7,6 @@ import random
 from pathlib import Path
 
 import pandas as pd
-import torch
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = Path(os.environ.get("IDIOM_DATA_DIR", ROOT / "data" / "processed"))
@@ -118,6 +118,7 @@ def pinned_revision(hf_id: str) -> str | None:
 
 
 def load_model(hf_id: str):
+    import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
     rev = pinned_revision(hf_id)
@@ -128,6 +129,8 @@ def load_model(hf_id: str):
     # "auto" = all visible GPUs (one queue per GPU via CUDA_VISIBLE_DEVICES; qwen3-32b spreads over both)
     kw = {"device_map": "auto" if torch.cuda.is_available() else "cpu", "revision": rev}
     dtype = torch.bfloat16 if torch.cuda.is_available() else torch.float32
+    if not torch.cuda.is_available() and os.environ.get("IDIOM_DEVICE") == "mps":   # Apple GPU, opt-in
+        kw["device_map"], dtype = "mps", torch.bfloat16
     try:
         model = AutoModelForCausalLM.from_pretrained(hf_id, dtype=dtype, **kw)        # transformers >= 4.56
     except TypeError:
@@ -139,13 +142,14 @@ def load_model(hf_id: str):
 
 
 def free(model) -> None:
+    import torch
     del model
     gc.collect()
     if torch.cuda.is_available():
         torch.cuda.empty_cache()
 
 
-def device(model) -> torch.device:
+def device(model):
     return next(model.parameters()).device
 
 
@@ -191,13 +195,60 @@ def answer_token_ids(tok, surface_forms: list[str]) -> list[int]:
 
 
 def write_meta(short: str, hf_id: str, model, extra: dict) -> None:
+    import torch
     cfg = model.config.get_text_config() if hasattr(model.config, "get_text_config") else model.config
     meta = {"model": short, "hf_id": hf_id, "n_layers": cfg.num_hidden_layers, "d_model": cfg.hidden_size,
             "dtype": str(next(model.parameters()).dtype), "gpu": torch.cuda.get_device_name(0)
             if torch.cuda.is_available() else "cpu", **extra}
     p = out_dir(short) / "meta.json"
     old = json.loads(p.read_text()) if p.exists() else {}
-    p.write_text(json.dumps({**old, **meta}, indent=2))
+    tmp = p.with_suffix(f".{os.getpid()}.tmp")          # atomic: parallel shards of one model write it too
+    tmp.write_text(json.dumps({**old, **meta}, indent=2))
+    os.replace(tmp, p)
+
+
+# ---------------------------------------------------------------- shards (run_parallel.py)
+def parse_shard(s: str | None) -> tuple[int, int] | None:
+    """'2/8' -> (2, 8): the 3rd of 8 parts (0-based)."""
+    if not s:
+        return None
+    i, n = (int(x) for x in s.split("/"))
+    assert 0 <= i < n, s
+    return i, n
+
+
+def in_shard(item_id: str, shard: tuple[int, int] | None) -> bool:
+    """Deterministic split by sentence: every question of one item lands in the same shard."""
+    import hashlib
+    return shard is None or int(hashlib.md5(item_id.encode()).hexdigest(), 16) % shard[1] == shard[0]
+
+
+def shard_path(path: Path, shard: tuple[int, int] | None) -> Path:
+    """e1_ctrl.jsonl -> e1_ctrl.s2of8.jsonl"""
+    return path if shard is None else path.with_name(f"{path.stem}.s{shard[0]}of{shard[1]}{path.suffix}")
+
+
+def shard_files(path: Path) -> list[Path]:
+    return sorted(path.parent.glob(f"{path.stem}.s*of*{path.suffix}"))
+
+
+def merge_shards(path: Path, key) -> int:
+    """Merge path + its shard files into path (first row per key wins), atomically. Shard files are kept, so a
+    restart resumes from them; merging again gives the same file. Returns the number of rows."""
+    rows, seen = [], set()
+    for f in [path] * path.exists() + shard_files(path):
+        for line in open(f, encoding="utf-8"):
+            if not line.strip():
+                continue
+            r = json.loads(line)
+            k = key(r)
+            if k not in seen:
+                seen.add(k)
+                rows.append(line if line.endswith("\n") else line + "\n")
+    tmp = path.with_suffix(f".{os.getpid()}.tmp")
+    tmp.write_text("".join(rows), encoding="utf-8")
+    os.replace(tmp, path)
+    return len(rows)
 
 
 def bf16_to_float32(bits):

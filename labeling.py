@@ -14,6 +14,12 @@ Every label file is JSONL: {"id": ..., "label": ..., "note": ...}; the file name
     (labeling is blind: agent labels are hidden unless --show-agents; keep it blind for the audit sample)
     .venv/bin/python labeling.py consensus               # merge annotators, print agreement
 
+Human baseline for E1-T1 (task t1_human; the same questions the models answer, blind: no idiom, no meaning):
+    .venv/bin/python labeling.py export t1_human         # 70 ORIG + 70 NEUTRAL questions from different idioms
+    .venv/bin/python labeling.py label t1_human --as olena   # each participant: own file olena.jsonl, own order
+    .venv/bin/python labeling.py consensus t1_human      # accuracy per participant and condition, agreement
+The gold answers are in answer_key.json (not .jsonl, so it is never taken for an annotator); don't show it.
+
 Consensus rule: human label wins; otherwise ≥2 agents that all give the same (non-"?") label;
 otherwise the item is "disputed" and waits for a human.
 """
@@ -57,6 +63,12 @@ TASKS = {
         "question": "Is the variant correct for its condition (grammatical in context, and the meaning matches what is expected)?",
         "labels": {"1": "ok", "0": "problem: ungrammatical, wrong meaning for the condition, invented idiom, "
                    "idiomatic reading in LIT_CONTEXT, or (ORIG) wrong idiom span", "?": "unsure"},
+    },
+    "t1_human": {
+        "question": "Що означає частина, позначена [[ ]], саме в цьому реченні? Обери один варіант.",
+        "labels": {"a": "A", "b": "B", "c": "C", "d": "D", "e": "E", "f": "F", "?": "не знаю"},
+        "digits": {"1": "a", "2": "b", "3": "c", "4": "d", "5": "e", "6": "f", "0": "?", "/": "?"},
+        "back": "z",                                     # "b" is an answer here
     },
     "pair": {
         "question": "Do the UK idiom and the EN idiom have the same figurative meaning (good translation pair)?",
@@ -218,6 +230,74 @@ Judge each item on its own. Use `"?"` rather than guessing. Do not skip items; k
 """
 
 
+N_T1_HUMAN = 70         # questions per condition (ORIG, NEUTRAL), each idiom in only one of them
+
+
+def make_t1_human():
+    """E1-T1 questions exactly as the models get them (common.questions(), v1 option order), half ORIG and half
+    NEUTRAL, from disjoint idioms (NEUTRAL has the same options as ORIG: seeing both would give the answer away)."""
+    sys.path.insert(0, str(Path(__file__).parent / "experiments"))
+    from common import load_full, questions
+    t1 = {(q["item_id"], q["condition"]): q for q in questions(load_full()) if q["task"] == "T1"}
+    both = sorted(i for i, c in t1 if c == "ORIG" and (i, "NEUTRAL") in t1)
+    pick = random.Random(f"{SEED}-t1_human").sample(both, 2 * N_T1_HUMAN)
+    chosen = [t1[i, "ORIG"] for i in pick[:N_T1_HUMAN]] + [t1[i, "NEUTRAL"] for i in pick[N_T1_HUMAN:]]
+    d = LABELS / "t1_human"
+    d.mkdir(parents=True, exist_ok=True)
+    with open(d / "items.jsonl", "w", encoding="utf-8") as f:           # what the participant sees, nothing more
+        for q in sorted(chosen, key=lambda q: q["qid"]):
+            f.write(json.dumps({"id": q["qid"], "sentence": q["sentence"], "options": q["options"]},
+                               ensure_ascii=False) + "\n")
+    key = {q["qid"]: {k: q[k] for k in ("condition", "item_id", "idiom_id", "source", "gold", "kinds")} for q in chosen}
+    (d / "answer_key.json").write_text(json.dumps(key, ensure_ascii=False, indent=1), encoding="utf-8")
+    (d / "INSTRUCTIONS.md").write_text(T1_HUMAN_INSTRUCTIONS, encoding="utf-8")
+    print(f"t1_human   {len(chosen):5} items ({N_T1_HUMAN} ORIG + {N_T1_HUMAN} NEUTRAL) -> {d / 'items.jsonl'}")
+
+
+T1_HUMAN_INSTRUCTIONS = """# Людська база для E1-T1
+
+Ви побачите 140 речень. У кожному одна частина позначена [[ ]] (у терміналі виділена жовтим).
+Оберіть варіант, який найточніше передає, що ця частина означає саме в цьому реченні.
+Варіант F «жодне з наведених значень» теж може бути правильним.
+
+- Відповідайте самостійно: без словників, пошуку, ШІ та без обговорення з іншими учасниками.
+- Не думайте над одним питанням довше хвилини. Якщо зовсім не знаєте, натисніть 0 («не знаю»).
+- Літери a-f або цифри 1-6; z повертає до попереднього питання, # додає нотатку, q зберігає й виходить
+  (можна продовжити пізніше тією ж командою).
+
+Запуск: `.venv/bin/python labeling.py label t1_human --as <ваше_імʼя>`
+"""
+
+
+def t1_human_report():
+    """Accuracy of each participant by condition (Wilson 95% CI), what they chose when wrong, and agreement."""
+    d = LABELS / "t1_human"
+    key = json.loads((d / "answer_key.json").read_text(encoding="utf-8"))
+    labels = load_labels("t1_human")
+    print(f"\n=== t1_human: {len(key)} items, participants: {', '.join(labels) or 'none'}")
+    rows = []
+    for who, labs in labels.items():
+        for i, l in labs.items():
+            k = key[i]
+            rows.append({"who": who, "id": i, "condition": k["condition"], "label": l,
+                         "correct": l.upper() == k["gold"], "kind": k["kinds"].get(l.upper(), "unsure")})
+    if not rows:
+        return
+    df = pd.DataFrame(rows)
+    for (who, cond), g in df.groupby(["who", "condition"]):
+        lo, hi = wilson(int(g.correct.sum()), len(g))
+        wrong = g[~g.correct].kind.value_counts().to_dict()
+        print(f"  {who:12} {cond:8} {g.correct.mean():6.1%}  [{lo:.1%}, {hi:.1%}]  n={len(g):3}  wrong: {wrong}")
+    for a, b in combinations(labels, 2):
+        shared = sorted(set(labels[a]) & set(labels[b]))
+        if shared:
+            pairs = [(labels[a][i], labels[b][i]) for i in shared]
+            print(f"  agreement {a} vs {b}: {sum(x == y for x, y in pairs) / len(pairs):.0%}, "
+                  f"kappa {kappa(pairs):.2f} on {len(pairs)} items")
+    df.to_csv(d / "results.csv", index=False)
+    print(f"  -> {d / 'results.csv'} (stats.py adds it to the model comparison)")
+
+
 # ------------------------------------------------------------------ io
 def load_items(task):
     with open(LABELS / task / "items.jsonl", encoding="utf-8") as f:
@@ -334,6 +414,11 @@ def show(task, it):
         print(f"{BOLD}UK: {it['uk_idiom']}{RESET}  —  {it['uk_meaning']}\n   {highlight(it['uk_sentence'])}\n")
         print(f"{BOLD}EN: {it['en_idiom']}{RESET}  —  {it['en_meaning']}\n   {highlight(it['en_sentence'])}")
         return
+    if task == "t1_human":                             # blind: the sentence and the options, nothing else
+        print(f"{highlight(it['sentence'])}\n")
+        for k, v in it["options"].items():
+            print(f"   {BOLD}{k}{RESET}) {v}")
+        return
     if task == "subst_check":
         print(f"{BOLD}{it['idiom']}{RESET}  {DIM}— {it.get('meaning_here')}{RESET}\n")
         print(f"{BOLD}{it['condition']}{RESET}: {it['expect']}\n")
@@ -355,10 +440,10 @@ UK_LAYOUT = dict(zip("йцукенгшщзфівапролджєячсмитьб
 DIGITS = {"1": "f", "2": "l", "3": "n", "4": "x", "5": "m", "0": "?", "/": "?"}
 
 
-def normalize(key):
+def normalize(key, digits=DIGITS):
     key = key.lower()
     key = UK_LAYOUT.get(key, key)
-    return DIGITS.get(key, key)
+    return digits.get(key, key)
 
 
 def getkey():
@@ -376,19 +461,23 @@ def getkey():
         termios.tcsetattr(fd, termios.TCSADRAIN, old)
 
 
-def label(task, disputed_only=False, show_agents=False):
+def label(task, disputed_only=False, show_agents=False, who="human"):
     items = load_items(task)
     labels = load_labels(task)
-    done = labels.get("human", {})
+    done = labels.get(who, {})
     todo = [it for it in items if it["id"] not in done]
+    if task == "t1_human":                                # own order per participant (same on every restart)
+        random.Random(f"{SEED}-{who}").shuffle(todo)
     if disputed_only:
         cons = consensus(task, verbose=False).set_index("id")
         todo = [it for it in todo if cons.at[it["id"], "decided_by"] == "disputed"]
     keys = TASKS[task]["labels"]
-    digit_of = {v: d for d, v in DIGITS.items() if d != "/"}
+    digits = TASKS[task].get("digits", DIGITS)
+    back = TASKS[task].get("back", "b")
+    digit_of = {v: d for d, v in digits.items() if d != "/"}
     legend = "   ".join(f"{BOLD}{k}{RESET}{DIM}/{digit_of[k]}{RESET} {v.split(':')[0]}" if k in digit_of
                         else f"{BOLD}{k}{RESET} {v.split(':')[0]}" for k, v in keys.items())
-    path = LABELS / task / "human.jsonl"
+    path = LABELS / task / f"{who}.jsonl"
     history = []                                          # (index in todo) for undo
 
     if not sys.stdin.isatty():
@@ -403,24 +492,24 @@ def label(task, disputed_only=False, show_agents=False):
         counts = Counter(done.values())
         print(f"\n{DIM}{'─' * 80}{RESET}")
         print(f"{TASKS[task]['question']}\n{legend}")
-        print(f"{DIM}#  нотатка   b  назад (переробити попередню)   q  вийти        "
+        print(f"{DIM}#  нотатка   {back}  назад (переробити попередню)   q  вийти        "
               f"[{len(done)}/{len(items)} готово | {dict(counts)}]{RESET}")
         note = ""
         raw = getkey()
-        a = raw if raw in keys else normalize(raw)
+        a = raw if raw in keys else normalize(raw, digits)
         if a == "#":
             note = input("\nнотатка > ").strip()
             print("мітка: ", end="", flush=True)
             raw = getkey()
-            a = raw if raw in keys else normalize(raw)
+            a = raw if raw in keys else normalize(raw, digits)
         if a == "q":
             break
-        if a == "b" and history:
+        if a == back and history:
             k = history.pop()
             done.pop(todo[k]["id"], None)                 # re-label; the new line overrides the old one
             continue
         if a not in keys:
-            print(f"\n  невідома клавіша {a!r}: натисни одну з {'/'.join(keys)} або цифру 1-5 (0 = ?)")
+            print(f"\n  невідома клавіша {a!r}: натисни одну з {'/'.join(keys)} або цифру {'/'.join(sorted(digit_of.values()))}")
             getkey()
             continue
         with open(path, "a", encoding="utf-8") as out:
@@ -435,12 +524,19 @@ def label(task, disputed_only=False, show_agents=False):
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "consensus"
     if cmd == "export":
-        make_items(sys.argv[2:] or None)
+        tasks = sys.argv[2:] or None
+        if tasks is None or "t1_human" in tasks:
+            make_t1_human()
+        if tasks is None or set(tasks) - {"t1_human"}:
+            make_items(tasks and [t for t in tasks if t != "t1_human"])
     elif cmd == "label":
-        label(sys.argv[2], disputed_only="--disputed" in sys.argv, show_agents="--show-agents" in sys.argv)
+        who = sys.argv[sys.argv.index("--as") + 1] if "--as" in sys.argv else "human"
+        label(sys.argv[2], disputed_only="--disputed" in sys.argv, show_agents="--show-agents" in sys.argv, who=who)
     elif cmd == "consensus":
         for t in sys.argv[2:] or TASKS:
-            if (LABELS / t / "items.jsonl").exists():
+            if t == "t1_human" and (LABELS / t / "answer_key.json").exists():
+                t1_human_report()
+            elif t != "t1_human" and (LABELS / t / "items.jsonl").exists():
                 consensus(t)
     else:
         print(__doc__)

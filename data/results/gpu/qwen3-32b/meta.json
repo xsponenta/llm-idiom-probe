@@ -4,7 +4,7 @@
   "n_layers": 64,
   "d_model": 5120,
   "dtype": "torch.bfloat16",
-  "gpu": "NVIDIA RTX PRO 5000 Blackwell",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
   "e1_letter_token_ids": {
     "A": [
       32,
