@@ -49,7 +49,10 @@
    0.05817750667740713,
    0.08406536016226905,
    0.06423454206359645
-  ]
+  ],
+  "chosen_layer": 12,
+  "chosen_positions": "span",
+  "chosen_alpha": -4.0
  },
  "mamaylm-4b": {
   "layers": [
@@ -101,6 +104,9 @@
    0.1441974643255998,
    0.14469153852878405,
    0.129041631393693
-  ]
+  ],
+  "chosen_layer": 22,
+  "chosen_positions": "from_span",
+  "chosen_alpha": 2.0
  }
 }

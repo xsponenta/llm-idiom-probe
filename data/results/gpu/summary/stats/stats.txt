@@ -502,6 +502,959 @@ mistral-nemo uk_wiktionary_rare 47.283 40.217 54.348 184
     qwen3-8b      uk_wiktionary 41.401 33.758 49.045 157
     qwen3-8b uk_wiktionary_rare 58.152 51.087 65.217 184
 
+=== ctrl_acc: T1 accuracy on the control set, %, 95% CI over idioms (shift0 = v1 order, mean over shifts, debiased)
+      model          mode    condition   metric  value     lo     hi   n
+ gemma3-12b  options_only      NEUTRAL   shift0 43.204 39.806 46.602 824
+ gemma3-12b  options_only      NEUTRAL     mean 42.961 40.858 45.065 824
+ gemma3-12b  options_only      NEUTRAL debiased 48.180 44.782 51.578 824
+ gemma3-12b  options_only         ORIG   shift0 41.869 38.471 45.146 824
+ gemma3-12b  options_only         ORIG     mean 43.568 41.444 45.712 824
+ gemma3-12b  options_only         ORIG debiased 48.544 45.146 51.942 824
+ gemma3-12b with_sentence  LIT_CONTEXT   shift0 82.246 77.536 86.594 276
+ gemma3-12b with_sentence  LIT_CONTEXT     mean 81.582 77.778 85.205 276
+ gemma3-12b with_sentence  LIT_CONTEXT debiased 85.507 81.159 89.493 276
+ gemma3-12b with_sentence      NEUTRAL   shift0 72.209 69.053 75.243 824
+ gemma3-12b with_sentence      NEUTRAL     mean 71.622 69.013 74.171 824
+ gemma3-12b with_sentence      NEUTRAL debiased 73.301 70.267 76.214 824
+ gemma3-12b with_sentence NEUTRAL_RAND   shift0 16.019 13.592 18.568 824
+ gemma3-12b with_sentence NEUTRAL_RAND     mean 12.985 11.388 14.684 824
+ gemma3-12b with_sentence NEUTRAL_RAND debiased 10.194  8.252 12.379 824
+ gemma3-12b with_sentence         ORIG   shift0 71.481 68.447 74.515 824
+ gemma3-12b with_sentence         ORIG     mean 71.703 69.255 74.211 824
+ gemma3-12b with_sentence         ORIG debiased 73.908 70.874 76.942 824
+ gemma3-12b with_sentence         RAND   shift0 11.529  9.463 13.714 824
+ gemma3-12b with_sentence         RAND     mean  8.212  6.917  9.587 824
+ gemma3-12b with_sentence         RAND debiased  6.796  5.218  8.617 824
+ gemma3-12b with_sentence      SYN_LIT   shift0 90.830 88.724 92.813 807
+ gemma3-12b with_sentence      SYN_LIT     mean 91.636 90.231 92.999 807
+ gemma3-12b with_sentence      SYN_LIT debiased 93.928 92.193 95.539 807
+  gemma3-4b  options_only      NEUTRAL   shift0 24.029 21.117 26.942 824
+  gemma3-4b  options_only      NEUTRAL     mean 27.791 25.950 29.632 824
+  gemma3-4b  options_only      NEUTRAL debiased 33.010 29.733 36.165 824
+  gemma3-4b  options_only         ORIG   shift0 27.306 24.272 30.340 824
+  gemma3-4b  options_only         ORIG     mean 30.077 28.115 32.079 824
+  gemma3-4b  options_only         ORIG debiased 35.194 32.039 38.471 824
+  gemma3-4b with_sentence  LIT_CONTEXT   shift0 83.696 79.348 87.681 276
+  gemma3-4b with_sentence  LIT_CONTEXT     mean 85.024 81.643 88.225 276
+  gemma3-4b with_sentence  LIT_CONTEXT debiased 87.681 83.696 91.304 276
+  gemma3-4b with_sentence      NEUTRAL   shift0 40.655 37.379 44.053 824
+  gemma3-4b with_sentence      NEUTRAL     mean 41.889 39.239 44.498 824
+  gemma3-4b with_sentence      NEUTRAL debiased 42.718 39.320 46.117 824
+  gemma3-4b with_sentence NEUTRAL_RAND   shift0 22.573 19.782 25.485 824
+  gemma3-4b with_sentence NEUTRAL_RAND     mean 24.009 21.966 26.092 824
+  gemma3-4b with_sentence NEUTRAL_RAND debiased 26.335 23.422 29.369 824
+  gemma3-4b with_sentence         ORIG   shift0 39.684 36.286 43.083 824
+  gemma3-4b with_sentence         ORIG     mean 39.806 37.217 42.415 824
+  gemma3-4b with_sentence         ORIG debiased 40.049 36.650 43.325 824
+  gemma3-4b with_sentence         RAND   shift0 10.801  8.738 12.985 824
+  gemma3-4b with_sentence         RAND     mean 14.422 12.824 16.040 824
+  gemma3-4b with_sentence         RAND debiased 12.500 10.316 14.806 824
+  gemma3-4b with_sentence      SYN_LIT   shift0 86.369 83.891 88.724 807
+  gemma3-4b with_sentence      SYN_LIT     mean 86.121 84.366 87.877 807
+  gemma3-4b with_sentence      SYN_LIT debiased 89.095 86.986 91.202 807
+mamaylm-12b  options_only      NEUTRAL   shift0 45.146 41.748 48.544 824
+mamaylm-12b  options_only      NEUTRAL     mean 43.871 41.687 46.016 824
+mamaylm-12b  options_only      NEUTRAL debiased 51.092 47.694 54.490 824
+mamaylm-12b  options_only         ORIG   shift0 44.903 41.383 48.301 824
+mamaylm-12b  options_only         ORIG     mean 43.993 41.849 46.157 824
+mamaylm-12b  options_only         ORIG debiased 49.515 46.117 53.034 824
+mamaylm-12b with_sentence  LIT_CONTEXT   shift0 85.507 81.159 89.493 276
+mamaylm-12b with_sentence  LIT_CONTEXT     mean 85.628 82.126 88.889 276
+mamaylm-12b with_sentence  LIT_CONTEXT debiased 87.681 83.696 91.304 276
+mamaylm-12b with_sentence      NEUTRAL   shift0 71.481 68.325 74.515 824
+mamaylm-12b with_sentence      NEUTRAL     mean 70.307 67.698 72.876 824
+mamaylm-12b with_sentence      NEUTRAL debiased 72.816 69.782 75.850 824
+mamaylm-12b with_sentence NEUTRAL_RAND   shift0  9.466  7.646 11.529 824
+mamaylm-12b with_sentence NEUTRAL_RAND     mean 16.707 14.846 18.730 824
+mamaylm-12b with_sentence NEUTRAL_RAND debiased 17.718 15.170 20.388 824
+mamaylm-12b with_sentence         ORIG   shift0 70.510 67.476 73.544 824
+mamaylm-12b with_sentence         ORIG     mean 68.143 65.554 70.651 824
+mamaylm-12b with_sentence         ORIG debiased 70.267 67.112 73.301 824
+mamaylm-12b with_sentence         RAND   shift0  7.039  5.340  8.859 824
+mamaylm-12b with_sentence         RAND     mean  9.304  7.888 10.841 824
+mamaylm-12b with_sentence         RAND debiased  9.102  7.160 11.044 824
+mamaylm-12b with_sentence      SYN_LIT   shift0 94.424 92.813 95.911 807
+mamaylm-12b with_sentence      SYN_LIT     mean 93.618 92.317 94.837 807
+mamaylm-12b with_sentence      SYN_LIT debiased 95.291 93.804 96.654 807
+ mamaylm-4b  options_only      NEUTRAL   shift0 38.835 35.558 42.233 824
+ mamaylm-4b  options_only      NEUTRAL     mean 35.214 33.293 37.136 824
+ mamaylm-4b  options_only      NEUTRAL debiased 41.262 37.864 44.660 824
+ mamaylm-4b  options_only         ORIG   shift0 37.743 34.466 41.019 824
+ mamaylm-4b  options_only         ORIG     mean 34.891 32.969 36.833 824
+ mamaylm-4b  options_only         ORIG debiased 43.325 39.927 46.723 824
+ mamaylm-4b with_sentence  LIT_CONTEXT   shift0 86.232 81.884 90.217 276
+ mamaylm-4b with_sentence  LIT_CONTEXT     mean 85.688 82.428 88.768 276
+ mamaylm-4b with_sentence  LIT_CONTEXT debiased 89.130 85.507 92.754 276
+ mamaylm-4b with_sentence      NEUTRAL   shift0 47.816 44.417 51.214 824
+ mamaylm-4b with_sentence      NEUTRAL     mean 46.622 44.074 49.171 824
+ mamaylm-4b with_sentence      NEUTRAL debiased 49.757 46.359 53.155 824
+ mamaylm-4b with_sentence NEUTRAL_RAND   shift0  0.607  0.121  1.214 824
+ mamaylm-4b with_sentence NEUTRAL_RAND     mean  5.036  4.227  5.926 824
+ mamaylm-4b with_sentence NEUTRAL_RAND debiased  4.005  2.791  5.340 824
+ mamaylm-4b with_sentence         ORIG   shift0 46.117 42.718 49.515 824
+ mamaylm-4b with_sentence         ORIG     mean 45.591 43.103 48.078 824
+ mamaylm-4b with_sentence         ORIG debiased 47.209 43.811 50.607 824
+ mamaylm-4b with_sentence         RAND   shift0  0.243  0.000  0.607 824
+ mamaylm-4b with_sentence         RAND     mean  3.742  3.115  4.409 824
+ mamaylm-4b with_sentence         RAND debiased  1.335  0.607  2.184 824
+ mamaylm-4b with_sentence      SYN_LIT   shift0 88.600 86.369 90.706 807
+ mamaylm-4b with_sentence      SYN_LIT     mean 86.762 85.089 88.352 807
+ mamaylm-4b with_sentence      SYN_LIT debiased 90.582 88.600 92.565 807
+  qwen3-14b  options_only      NEUTRAL   shift0 41.990 38.592 45.388 824
+  qwen3-14b  options_only      NEUTRAL     mean 41.262 38.896 43.548 824
+  qwen3-14b  options_only      NEUTRAL debiased 46.117 42.718 49.515 824
+  qwen3-14b  options_only         ORIG   shift0 40.898 37.500 44.296 824
+  qwen3-14b  options_only         ORIG     mean 41.889 39.543 44.235 824
+  qwen3-14b  options_only         ORIG debiased 46.845 43.447 50.243 824
+  qwen3-14b with_sentence  LIT_CONTEXT   shift0 89.855 86.232 93.116 276
+  qwen3-14b with_sentence  LIT_CONTEXT     mean 89.010 85.870 91.908 276
+  qwen3-14b with_sentence  LIT_CONTEXT debiased 91.304 88.043 94.565 276
+  qwen3-14b with_sentence      NEUTRAL   shift0 64.442 61.165 67.718 824
+  qwen3-14b with_sentence      NEUTRAL     mean 64.239 61.347 67.031 824
+  qwen3-14b with_sentence      NEUTRAL debiased 65.777 62.500 69.053 824
+  qwen3-14b with_sentence NEUTRAL_RAND   shift0 53.519 50.121 56.917 824
+  qwen3-14b with_sentence NEUTRAL_RAND     mean 55.057 52.326 57.747 824
+  qwen3-14b with_sentence NEUTRAL_RAND debiased 57.282 53.883 60.558 824
+  qwen3-14b with_sentence         ORIG   shift0 68.447 65.291 71.602 824
+  qwen3-14b with_sentence         ORIG     mean 68.507 65.777 71.157 824
+  qwen3-14b with_sentence         ORIG debiased 69.782 66.626 72.816 824
+  qwen3-14b with_sentence         RAND   shift0 28.277 25.243 31.311 824
+  qwen3-14b with_sentence         RAND     mean 29.976 27.468 32.504 824
+  qwen3-14b with_sentence         RAND debiased 30.461 27.424 33.617 824
+  qwen3-14b with_sentence      SYN_LIT   shift0 93.804 92.069 95.415 807
+  qwen3-14b with_sentence      SYN_LIT     mean 92.772 91.367 94.135 807
+  qwen3-14b with_sentence      SYN_LIT debiased 94.672 93.061 96.159 807
+  qwen3-32b  options_only      NEUTRAL   shift0 27.791 24.757 30.947 824
+  qwen3-32b  options_only      NEUTRAL     mean 34.506 32.322 36.650 824
+  qwen3-32b  options_only      NEUTRAL debiased 39.320 35.922 42.597 824
+  qwen3-32b  options_only         ORIG   shift0 26.942 23.908 29.976 824
+  qwen3-32b  options_only         ORIG     mean 35.761 33.617 37.965 824
+  qwen3-32b  options_only         ORIG debiased 39.442 36.044 42.718 824
+  qwen3-32b with_sentence  LIT_CONTEXT   shift0 85.507 81.159 89.493 276
+  qwen3-32b with_sentence  LIT_CONTEXT     mean 84.239 80.495 87.802 276
+  qwen3-32b with_sentence  LIT_CONTEXT debiased 86.232 82.246 90.217 276
+  qwen3-32b with_sentence      NEUTRAL   shift0 77.670 74.636 80.461 824
+  qwen3-32b with_sentence      NEUTRAL     mean 77.913 75.405 80.320 824
+  qwen3-32b with_sentence      NEUTRAL debiased 80.097 77.306 82.767 824
+  qwen3-32b with_sentence NEUTRAL_RAND   shift0 44.175 40.777 47.694 824
+  qwen3-32b with_sentence NEUTRAL_RAND     mean 33.556 31.270 35.902 824
+  qwen3-32b with_sentence NEUTRAL_RAND debiased 34.345 31.189 37.621 824
+  qwen3-32b with_sentence         ORIG   shift0 83.252 80.583 85.680 824
+  qwen3-32b with_sentence         ORIG     mean 83.070 80.906 85.154 824
+  qwen3-32b with_sentence         ORIG debiased 85.073 82.646 87.500 824
+  qwen3-32b with_sentence         RAND   shift0 18.204 15.655 20.874 824
+  qwen3-32b with_sentence         RAND     mean 14.745 13.127 16.424 824
+  qwen3-32b with_sentence         RAND debiased 12.015  9.948 14.320 824
+  qwen3-32b with_sentence      SYN_LIT   shift0 91.326 89.343 93.185 807
+  qwen3-32b with_sentence      SYN_LIT     mean 92.338 90.975 93.660 807
+  qwen3-32b with_sentence      SYN_LIT debiased 94.300 92.689 95.787 807
+   qwen3-4b  options_only      NEUTRAL   shift0 30.947 27.791 34.102 824
+   qwen3-4b  options_only      NEUTRAL     mean 31.493 29.531 33.515 824
+   qwen3-4b  options_only      NEUTRAL debiased 35.801 32.524 39.078 824
+   qwen3-4b  options_only         ORIG   shift0 31.675 28.519 34.830 824
+   qwen3-4b  options_only         ORIG     mean 31.634 29.631 33.677 824
+   qwen3-4b  options_only         ORIG debiased 36.772 33.495 40.049 824
+   qwen3-4b with_sentence  LIT_CONTEXT   shift0 82.246 77.899 86.594 276
+   qwen3-4b with_sentence  LIT_CONTEXT     mean 79.771 76.025 83.394 276
+   qwen3-4b with_sentence  LIT_CONTEXT debiased 82.971 78.623 87.319 276
+   qwen3-4b with_sentence      NEUTRAL   shift0 47.451 44.053 50.850 824
+   qwen3-4b with_sentence      NEUTRAL     mean 42.961 40.311 45.652 824
+   qwen3-4b with_sentence      NEUTRAL debiased 42.840 39.442 46.238 824
+   qwen3-4b with_sentence NEUTRAL_RAND   shift0 19.296 16.626 22.087 824
+   qwen3-4b with_sentence NEUTRAL_RAND     mean 20.065 18.366 21.886 824
+   qwen3-4b with_sentence NEUTRAL_RAND debiased 19.296 16.626 22.087 824
+   qwen3-4b with_sentence         ORIG   shift0 48.180 44.660 51.578 824
+   qwen3-4b with_sentence         ORIG     mean 47.310 44.559 50.001 824
+   qwen3-4b with_sentence         ORIG debiased 47.330 43.932 50.728 824
+   qwen3-4b with_sentence         RAND   shift0 11.893  9.709 14.199 824
+   qwen3-4b with_sentence         RAND     mean 12.419 10.902 13.997 824
+   qwen3-4b with_sentence         RAND debiased 10.558  8.495 12.743 824
+   qwen3-4b with_sentence      SYN_LIT   shift0 88.724 86.493 90.830 807
+   qwen3-4b with_sentence      SYN_LIT     mean 86.948 85.192 88.662 807
+   qwen3-4b with_sentence      SYN_LIT debiased 90.830 88.848 92.689 807
+
+=== ctrl_chosen: share of answers of each kind, %, mean over shifts, 95% CI
+      model          mode    condition  chosen  value     lo     hi   n
+ gemma3-12b  options_only      NEUTRAL    same 42.961 40.858 45.065 824
+ gemma3-12b  options_only      NEUTRAL    none  1.234  0.910  1.598 824
+ gemma3-12b  options_only      NEUTRAL literal 27.367 25.405 29.409 824
+ gemma3-12b  options_only         ORIG    same 43.568 41.444 45.712 824
+ gemma3-12b  options_only         ORIG    none  0.930  0.627  1.274 824
+ gemma3-12b  options_only         ORIG literal 27.872 25.951 29.855 824
+ gemma3-12b with_sentence  LIT_CONTEXT    same 11.473  8.394 14.734 276
+ gemma3-12b with_sentence  LIT_CONTEXT    none  2.476  1.329  3.865 276
+ gemma3-12b with_sentence  LIT_CONTEXT literal 81.582 77.778 85.205 276
+ gemma3-12b with_sentence      NEUTRAL    same 71.622 69.013 74.171 824
+ gemma3-12b with_sentence      NEUTRAL    none  0.485  0.222  0.809 824
+ gemma3-12b with_sentence      NEUTRAL literal 18.325 16.161 20.550 824
+ gemma3-12b with_sentence NEUTRAL_RAND    same 47.067 44.579 49.575 824
+ gemma3-12b with_sentence NEUTRAL_RAND    none 12.985 11.388 14.684 824
+ gemma3-12b with_sentence NEUTRAL_RAND literal 11.367  9.951 12.844 824
+ gemma3-12b with_sentence         ORIG    same 71.703 69.255 74.211 824
+ gemma3-12b with_sentence         ORIG    none  0.081  0.020  0.162 824
+ gemma3-12b with_sentence         ORIG literal 21.683 19.478 23.868 824
+ gemma3-12b with_sentence      PARTIAL    same 63.187 60.562 65.771 819
+ gemma3-12b with_sentence      PARTIAL    none  0.224  0.102  0.387 819
+ gemma3-12b with_sentence      PARTIAL literal 28.653 26.292 31.115 819
+ gemma3-12b with_sentence         RAND    same 57.464 54.834 60.012 824
+ gemma3-12b with_sentence         RAND    none  8.212  6.917  9.587 824
+ gemma3-12b with_sentence         RAND literal 10.417  9.041 11.873 824
+ gemma3-12b with_sentence      SYN_LIT    same 91.636 90.231 92.999 807
+ gemma3-12b with_sentence      SYN_LIT    none  0.723  0.372  1.157 807
+ gemma3-12b with_sentence      SYN_LIT literal  5.081  4.027  6.216 807
+  gemma3-4b  options_only      NEUTRAL    same 27.791 25.950 29.632 824
+  gemma3-4b  options_only      NEUTRAL    none 12.803 11.650 13.956 824
+  gemma3-4b  options_only      NEUTRAL literal 21.056 19.357 22.775 824
+  gemma3-4b  options_only         ORIG    same 30.077 28.115 32.079 824
+  gemma3-4b  options_only         ORIG    none 12.156 11.044 13.309 824
+  gemma3-4b  options_only         ORIG literal 20.287 18.608 21.946 824
+  gemma3-4b with_sentence  LIT_CONTEXT    same  8.273  5.797 10.930 276
+  gemma3-4b with_sentence  LIT_CONTEXT    none  0.845  0.302  1.510 276
+  gemma3-4b with_sentence  LIT_CONTEXT literal 85.024 81.643 88.225 276
+  gemma3-4b with_sentence      NEUTRAL    same 41.889 39.239 44.498 824
+  gemma3-4b with_sentence      NEUTRAL    none  0.607  0.364  0.870 824
+  gemma3-4b with_sentence      NEUTRAL literal 44.195 41.505 46.986 824
+  gemma3-4b with_sentence NEUTRAL_RAND    same 32.282 30.117 34.486 824
+  gemma3-4b with_sentence NEUTRAL_RAND    none 24.009 21.966 26.092 824
+  gemma3-4b with_sentence NEUTRAL_RAND literal  8.981  7.787 10.235 824
+  gemma3-4b with_sentence         ORIG    same 39.806 37.217 42.415 824
+  gemma3-4b with_sentence         ORIG    none  0.162  0.061  0.283 824
+  gemma3-4b with_sentence         ORIG literal 49.191 46.481 51.922 824
+  gemma3-4b with_sentence      PARTIAL    same 39.316 36.711 41.880 819
+  gemma3-4b with_sentence      PARTIAL    none  0.773  0.407  1.221 819
+  gemma3-4b with_sentence      PARTIAL literal 47.578 44.974 50.265 819
+  gemma3-4b with_sentence         RAND    same 42.779 40.210 45.368 824
+  gemma3-4b with_sentence         RAND    none 14.422 12.824 16.040 824
+  gemma3-4b with_sentence         RAND literal  9.506  8.192 10.902 824
+  gemma3-4b with_sentence      SYN_LIT    same 86.121 84.366 87.877 807
+  gemma3-4b with_sentence      SYN_LIT    none  0.372  0.186  0.599 807
+  gemma3-4b with_sentence      SYN_LIT literal  4.853  3.883  5.927 807
+mamaylm-12b  options_only      NEUTRAL    same 43.871 41.687 46.016 824
+mamaylm-12b  options_only      NEUTRAL    none 12.743 11.428 14.138 824
+mamaylm-12b  options_only      NEUTRAL literal 19.761 18.062 21.561 824
+mamaylm-12b  options_only         ORIG    same 43.993 41.849 46.157 824
+mamaylm-12b  options_only         ORIG    none 13.127 11.792 14.523 824
+mamaylm-12b  options_only         ORIG literal 19.215 17.476 21.015 824
+mamaylm-12b with_sentence  LIT_CONTEXT    same  9.843  7.065 12.862 276
+mamaylm-12b with_sentence  LIT_CONTEXT    none  0.906  0.181  1.932 276
+mamaylm-12b with_sentence  LIT_CONTEXT literal 85.628 82.126 88.889 276
+mamaylm-12b with_sentence      NEUTRAL    same 70.307 67.698 72.876 824
+mamaylm-12b with_sentence      NEUTRAL    none  0.040  0.000  0.101 824
+mamaylm-12b with_sentence      NEUTRAL literal 22.998 20.672 25.384 824
+mamaylm-12b with_sentence NEUTRAL_RAND    same 46.582 44.013 49.110 824
+mamaylm-12b with_sentence NEUTRAL_RAND    none 16.707 14.846 18.730 824
+mamaylm-12b with_sentence NEUTRAL_RAND literal  9.992  8.637 11.448 824
+mamaylm-12b with_sentence         ORIG    same 68.143 65.554 70.651 824
+mamaylm-12b with_sentence         ORIG    none  0.040  0.000  0.101 824
+mamaylm-12b with_sentence         ORIG literal 26.922 24.555 29.389 824
+mamaylm-12b with_sentence      PARTIAL    same 61.905 59.158 64.530 819
+mamaylm-12b with_sentence      PARTIAL    none  0.122  0.000  0.326 819
+mamaylm-12b with_sentence      PARTIAL literal 31.970 29.467 34.575 819
+mamaylm-12b with_sentence         RAND    same 57.524 54.874 60.154 824
+mamaylm-12b with_sentence         RAND    none  9.304  7.888 10.841 824
+mamaylm-12b with_sentence         RAND literal  9.911  8.515 11.347 824
+mamaylm-12b with_sentence      SYN_LIT    same 93.618 92.317 94.837 807
+mamaylm-12b with_sentence      SYN_LIT    none  0.041  0.000  0.124 807
+mamaylm-12b with_sentence      SYN_LIT literal  4.378  3.387  5.494 807
+ mamaylm-4b  options_only      NEUTRAL    same 35.214 33.293 37.136 824
+ mamaylm-4b  options_only      NEUTRAL    none  0.566  0.364  0.789 824
+ mamaylm-4b  options_only      NEUTRAL literal 20.955 19.357 22.654 824
+ mamaylm-4b  options_only         ORIG    same 34.891 32.969 36.833 824
+ mamaylm-4b  options_only         ORIG    none  0.647  0.425  0.890 824
+ mamaylm-4b  options_only         ORIG literal 22.027 20.348 23.786 824
+ mamaylm-4b with_sentence  LIT_CONTEXT    same  9.481  6.944 12.198 276
+ mamaylm-4b with_sentence  LIT_CONTEXT    none  0.543  0.181  1.087 276
+ mamaylm-4b with_sentence  LIT_CONTEXT literal 85.688 82.428 88.768 276
+ mamaylm-4b with_sentence      NEUTRAL    same 46.622 44.074 49.171 824
+ mamaylm-4b with_sentence      NEUTRAL    none  0.121  0.020  0.243 824
+ mamaylm-4b with_sentence      NEUTRAL literal 42.941 40.311 45.530 824
+ mamaylm-4b with_sentence NEUTRAL_RAND    same 42.112 39.867 44.337 824
+ mamaylm-4b with_sentence NEUTRAL_RAND    none  5.036  4.227  5.926 824
+ mamaylm-4b with_sentence NEUTRAL_RAND literal 11.549 10.235 12.905 824
+ mamaylm-4b with_sentence         ORIG    same 45.591 43.103 48.078 824
+ mamaylm-4b with_sentence         ORIG    none  0.142  0.040  0.263 824
+ mamaylm-4b with_sentence         ORIG literal 45.894 43.366 48.463 824
+ mamaylm-4b with_sentence      PARTIAL    same 42.735 40.334 45.157 819
+ mamaylm-4b with_sentence      PARTIAL    none  0.061  0.000  0.142 819
+ mamaylm-4b with_sentence      PARTIAL literal 45.584 43.162 48.026 819
+ mamaylm-4b with_sentence         RAND    same 50.202 47.795 52.589 824
+ mamaylm-4b with_sentence         RAND    none  3.742  3.115  4.409 824
+ mamaylm-4b with_sentence         RAND literal 10.781  9.446 12.156 824
+ mamaylm-4b with_sentence      SYN_LIT    same 86.762 85.089 88.352 807
+ mamaylm-4b with_sentence      SYN_LIT    none  0.186  0.083  0.310 807
+ mamaylm-4b with_sentence      SYN_LIT literal  5.969  4.936  7.105 807
+  qwen3-14b  options_only      NEUTRAL    same 41.262 38.896 43.548 824
+  qwen3-14b  options_only      NEUTRAL    none 23.018 21.238 24.858 824
+  qwen3-14b  options_only      NEUTRAL literal 14.179 12.662 15.756 824
+  qwen3-14b  options_only         ORIG    same 41.889 39.543 44.235 824
+  qwen3-14b  options_only         ORIG    none 22.229 20.429 24.070 824
+  qwen3-14b  options_only         ORIG literal 13.734 12.257 15.332 824
+  qwen3-14b with_sentence  LIT_CONTEXT    same  6.522  4.227  9.058 276
+  qwen3-14b with_sentence  LIT_CONTEXT    none  1.087  0.302  2.114 276
+  qwen3-14b with_sentence  LIT_CONTEXT literal 89.010 85.870 91.908 276
+  qwen3-14b with_sentence      NEUTRAL    same 64.239 61.347 67.031 824
+  qwen3-14b with_sentence      NEUTRAL    none  1.133  0.647  1.699 824
+  qwen3-14b with_sentence      NEUTRAL literal 24.798 22.330 27.346 824
+  qwen3-14b with_sentence NEUTRAL_RAND    same 27.710 25.344 30.158 824
+  qwen3-14b with_sentence NEUTRAL_RAND    none 55.057 52.326 57.747 824
+  qwen3-14b with_sentence NEUTRAL_RAND literal  4.025  3.135  4.976 824
+  qwen3-14b with_sentence         ORIG    same 68.507 65.777 71.157 824
+  qwen3-14b with_sentence         ORIG    none  0.344  0.162  0.566 824
+  qwen3-14b with_sentence         ORIG literal 24.191 21.824 26.659 824
+  qwen3-14b with_sentence      PARTIAL    same 61.742 58.913 64.469 819
+  qwen3-14b with_sentence      PARTIAL    none  0.956  0.488  1.486 819
+  qwen3-14b with_sentence      PARTIAL literal 29.284 26.801 31.909 819
+  qwen3-14b with_sentence         RAND    same 47.451 44.600 50.243 824
+  qwen3-14b with_sentence         RAND    none 29.976 27.468 32.504 824
+  qwen3-14b with_sentence         RAND literal  6.371  5.158  7.646 824
+  qwen3-14b with_sentence      SYN_LIT    same 92.772 91.367 94.135 807
+  qwen3-14b with_sentence      SYN_LIT    none  0.413  0.207  0.661 807
+  qwen3-14b with_sentence      SYN_LIT literal  3.387  2.478  4.337 807
+  qwen3-32b  options_only      NEUTRAL    same 34.506 32.322 36.650 824
+  qwen3-32b  options_only      NEUTRAL    none 31.412 29.571 33.333 824
+  qwen3-32b  options_only      NEUTRAL literal 14.563 13.066 16.100 824
+  qwen3-32b  options_only         ORIG    same 35.761 33.617 37.965 824
+  qwen3-32b  options_only         ORIG    none 30.198 28.337 31.999 824
+  qwen3-32b  options_only         ORIG literal 14.644 13.208 16.161 824
+  qwen3-32b with_sentence  LIT_CONTEXT    same  9.903  7.005 13.043 276
+  qwen3-32b with_sentence  LIT_CONTEXT    none  1.691  0.785  2.838 276
+  qwen3-32b with_sentence  LIT_CONTEXT literal 84.239 80.495 87.802 276
+  qwen3-32b with_sentence      NEUTRAL    same 77.913 75.405 80.320 824
+  qwen3-32b with_sentence      NEUTRAL    none  0.890  0.566  1.254 824
+  qwen3-32b with_sentence      NEUTRAL literal 11.023  9.284 12.844 824
+  qwen3-32b with_sentence NEUTRAL_RAND    same 40.959 38.390 43.426 824
+  qwen3-32b with_sentence NEUTRAL_RAND    none 33.556 31.270 35.902 824
+  qwen3-32b with_sentence NEUTRAL_RAND literal  5.663  4.632  6.756 824
+  qwen3-32b with_sentence         ORIG    same 83.070 80.906 85.154 824
+  qwen3-32b with_sentence         ORIG    none  0.344  0.142  0.587 824
+  qwen3-32b with_sentence         ORIG literal 10.396  8.758 12.136 824
+  qwen3-32b with_sentence      PARTIAL    same 77.106 74.705 79.426 819
+  qwen3-32b with_sentence      PARTIAL    none  0.529  0.244  0.875 819
+  qwen3-32b with_sentence      PARTIAL literal 15.263 13.350 17.298 819
+  qwen3-32b with_sentence         RAND    same 57.989 55.340 60.659 824
+  qwen3-32b with_sentence         RAND    none 14.745 13.127 16.424 824
+  qwen3-32b with_sentence         RAND literal  8.192  6.897  9.527 824
+  qwen3-32b with_sentence      SYN_LIT    same 92.338 90.975 93.660 807
+  qwen3-32b with_sentence      SYN_LIT    none  0.599  0.289  0.950 807
+  qwen3-32b with_sentence      SYN_LIT literal  4.378  3.428  5.390 807
+   qwen3-4b  options_only      NEUTRAL    same 31.493 29.531 33.515 824
+   qwen3-4b  options_only      NEUTRAL    none 33.333 31.452 35.174 824
+   qwen3-4b  options_only      NEUTRAL literal 12.338 11.003 13.734 824
+   qwen3-4b  options_only         ORIG    same 31.634 29.631 33.677 824
+   qwen3-4b  options_only         ORIG    none 33.960 32.100 35.882 824
+   qwen3-4b  options_only         ORIG literal 11.671 10.356 13.026 824
+   qwen3-4b with_sentence  LIT_CONTEXT    same 14.070 10.809 17.512 276
+   qwen3-4b with_sentence  LIT_CONTEXT    none  1.268  0.483  2.295 276
+   qwen3-4b with_sentence  LIT_CONTEXT literal 79.771 76.025 83.394 276
+   qwen3-4b with_sentence      NEUTRAL    same 42.961 40.311 45.652 824
+   qwen3-4b with_sentence      NEUTRAL    none  0.769  0.485  1.092 824
+   qwen3-4b with_sentence      NEUTRAL literal 44.519 41.889 47.168 824
+   qwen3-4b with_sentence NEUTRAL_RAND    same 39.523 37.237 41.849 824
+   qwen3-4b with_sentence NEUTRAL_RAND    none 20.065 18.366 21.886 824
+   qwen3-4b with_sentence NEUTRAL_RAND literal 10.619  9.304 11.974 824
+   qwen3-4b with_sentence         ORIG    same 47.310 44.559 50.001 824
+   qwen3-4b with_sentence         ORIG    none  0.708  0.425  1.011 824
+   qwen3-4b with_sentence         ORIG literal 41.869 39.320 44.479 824
+   qwen3-4b with_sentence      PARTIAL    same 48.637 45.909 51.363 819
+   qwen3-4b with_sentence      PARTIAL    none  1.079  0.712  1.486 819
+   qwen3-4b with_sentence      PARTIAL literal 38.299 35.775 40.863 819
+   qwen3-4b with_sentence         RAND    same 51.355 48.766 53.924 824
+   qwen3-4b with_sentence         RAND    none 12.419 10.902 13.997 824
+   qwen3-4b with_sentence         RAND literal  9.304  8.030 10.700 824
+   qwen3-4b with_sentence      SYN_LIT    same 86.948 85.192 88.662 807
+   qwen3-4b with_sentence      SYN_LIT    none  0.702  0.434  1.012 807
+   qwen3-4b with_sentence      SYN_LIT literal  5.081  4.027  6.196 807
+
+=== ctrl_gap: accuracy minus the meaning picked without the idiom / sentence, p.p., paired, 95% CI
+      model                    gap  value     lo     hi   n  ci_excludes_0
+ gemma3-12b NEUTRAL - NEUTRAL_RAND 24.555 21.440 27.710 824           True
+ gemma3-12b NEUTRAL - options only 28.661 25.667 31.634 824           True
+ gemma3-12b    ORIG - options only 28.135 25.202 31.068 824           True
+  gemma3-4b NEUTRAL - NEUTRAL_RAND  9.608  6.695 12.500 824           True
+  gemma3-4b NEUTRAL - options only 14.098 11.347 16.869 824           True
+  gemma3-4b    ORIG - options only  9.729  6.897 12.540 824           True
+mamaylm-12b NEUTRAL - NEUTRAL_RAND 23.726 20.570 26.820 824           True
+mamaylm-12b NEUTRAL - options only 26.436 23.402 29.389 824           True
+mamaylm-12b    ORIG - options only 24.150 21.136 27.225 824           True
+ mamaylm-4b NEUTRAL - NEUTRAL_RAND  4.511  1.638  7.403 824           True
+ mamaylm-4b NEUTRAL - options only 11.408  8.535 14.239 824           True
+ mamaylm-4b    ORIG - options only 10.700  7.969 13.430 824           True
+  qwen3-14b NEUTRAL - NEUTRAL_RAND 36.529 33.273 39.725 824           True
+  qwen3-14b NEUTRAL - options only 22.977 19.964 26.011 824           True
+  qwen3-14b    ORIG - options only 26.618 23.604 29.653 824           True
+  qwen3-32b NEUTRAL - NEUTRAL_RAND 36.954 34.041 39.907 824           True
+  qwen3-32b NEUTRAL - options only 43.406 40.655 46.197 824           True
+  qwen3-32b    ORIG - options only 47.310 44.660 49.980 824           True
+   qwen3-4b NEUTRAL - NEUTRAL_RAND  3.439  0.748  6.149 824           True
+   qwen3-4b NEUTRAL - options only 11.468  8.758 14.138 824           True
+   qwen3-4b    ORIG - options only 15.676 12.884 18.467 824           True
+
+=== ctrl_position: accuracy (%) by position of the gold option, all graded conditions and shifts (each option visits every position)
+      model      A      B      C      D      E      F  spread_max_min
+ gemma3-12b 46.061 52.797 57.958 56.223 53.368 51.519          11.898
+  gemma3-4b 51.701 50.811 46.175 36.995 39.735 37.588          14.707
+mamaylm-12b 55.424 56.132 57.433 54.122 53.574 44.896          12.537
+ mamaylm-4b 45.170 49.372 46.129 38.000 37.885 25.805          23.567
+  qwen3-14b 60.311 60.744 68.874 63.508 65.974 62.708           8.564
+  qwen3-32b 55.949 58.438 64.375 62.914 66.111 62.457          10.162
+   qwen3-4b 30.783 44.485 48.276 48.710 51.313 41.334          20.530
+
+=== steer_check: direction inside the E1 prompt (alpha = 0, dev idioms) vs raw sentences
+    model  layer  idioms  prompt_dprime  prompt_share_orig_gt_lit  raw_dprime_dev  raw_share_dev
+gemma3-4b     12      55          0.662                     0.782           0.846          0.765
+gemma3-4b     15      55          0.730                     0.782           0.833          0.804
+gemma3-4b     17      55          0.819                     0.782           0.933          0.882
+ qwen3-4b     20      55          1.399                     0.945           1.954          0.980
+ qwen3-4b     22      55          1.470                     0.945           2.028          0.980
+ qwen3-4b     25      55          1.463                     0.945           1.916          0.961
+
+=== steer_curve: steering on test idioms: %, 95% CI over idioms (mass: probability, not %)
+    model positions direction  alpha        condition        metric  value     lo     hi   n
+gemma3-4b      span      mean     -8      LIT_CONTEXT           acc 88.235 83.710 92.308 221
+gemma3-4b      span      mean     -8      LIT_CONTEXT chose_literal 88.235 83.710 92.308 221
+gemma3-4b      span      mean     -8      LIT_CONTEXT    chose_same  6.787  3.620 10.407 221
+gemma3-4b      span      mean     -8          NEUTRAL           acc 33.680 30.299 36.934 769
+gemma3-4b      span      mean     -8          NEUTRAL chose_literal 55.917 52.406 59.428 769
+gemma3-4b      span      mean     -8          NEUTRAL    chose_same 33.680 30.299 36.934 769
+gemma3-4b      span      mean     -8             ORIG           acc 34.200 30.819 37.451 769
+gemma3-4b      span      mean     -8             ORIG chose_literal 55.657 52.146 59.298 769
+gemma3-4b      span      mean     -8             ORIG    chose_same 34.200 30.819 37.451 769
+gemma3-4b      span      mean     -8             RAND           acc 13.004 10.663 15.345 769
+gemma3-4b      span      mean     -8             RAND chose_literal 11.443  9.233 13.654 769
+gemma3-4b      span      mean     -8             RAND    chose_same 42.783 39.402 46.294 769
+gemma3-4b      span      mean     -8          SYN_LIT           acc 85.638 83.112 88.032 752
+gemma3-4b      span      mean     -8          SYN_LIT chose_literal  5.053  3.590  6.782 752
+gemma3-4b      span      mean     -8          SYN_LIT    chose_same 85.638 83.112 88.032 752
+gemma3-4b      span      mean     -8 ORIG+LIT_CONTEXT  both_correct 29.412 23.529 35.747 221
+gemma3-4b      span      mean     -8              all          mass  0.999  0.999  0.999 769
+gemma3-4b      span      mean     -4      LIT_CONTEXT           acc 88.688 84.615 92.760 221
+gemma3-4b      span      mean     -4      LIT_CONTEXT chose_literal 88.688 84.615 92.760 221
+gemma3-4b      span      mean     -4      LIT_CONTEXT    chose_same  6.335  3.167  9.502 221
+gemma3-4b      span      mean     -4          NEUTRAL           acc 35.761 32.380 39.142 769
+gemma3-4b      span      mean     -4          NEUTRAL chose_literal 53.966 50.455 57.477 769
+gemma3-4b      span      mean     -4          NEUTRAL    chose_same 35.761 32.380 39.142 769
+gemma3-4b      span      mean     -4             ORIG           acc 36.671 33.160 40.052 769
+gemma3-4b      span      mean     -4             ORIG chose_literal 53.706 50.195 57.347 769
+gemma3-4b      span      mean     -4             ORIG    chose_same 36.671 33.160 40.052 769
+gemma3-4b      span      mean     -4             RAND           acc 10.403  8.322 12.614 769
+gemma3-4b      span      mean     -4             RAND chose_literal 11.183  9.103 13.394 769
+gemma3-4b      span      mean     -4             RAND    chose_same 44.733 41.352 48.244 769
+gemma3-4b      span      mean     -4          SYN_LIT           acc 86.835 84.441 89.229 752
+gemma3-4b      span      mean     -4          SYN_LIT chose_literal  4.654  3.191  6.250 752
+gemma3-4b      span      mean     -4          SYN_LIT    chose_same 86.835 84.441 89.229 752
+gemma3-4b      span      mean     -4 ORIG+LIT_CONTEXT  both_correct 29.412 23.529 35.294 221
+gemma3-4b      span      mean     -4              all          mass  0.999  0.999  0.999 769
+gemma3-4b      span      mean     -2      LIT_CONTEXT           acc 86.878 82.353 91.403 221
+gemma3-4b      span      mean     -2      LIT_CONTEXT chose_literal 86.878 82.353 91.403 221
+gemma3-4b      span      mean     -2      LIT_CONTEXT    chose_same  7.240  4.072 10.860 221
+gemma3-4b      span      mean     -2          NEUTRAL           acc 39.012 35.631 42.523 769
+gemma3-4b      span      mean     -2          NEUTRAL chose_literal 49.545 46.034 53.056 769
+gemma3-4b      span      mean     -2          NEUTRAL    chose_same 39.012 35.631 42.523 769
+gemma3-4b      span      mean     -2             ORIG           acc 38.231 34.720 41.612 769
+gemma3-4b      span      mean     -2             ORIG chose_literal 52.666 49.155 56.177 769
+gemma3-4b      span      mean     -2             ORIG    chose_same 38.231 34.720 41.612 769
+gemma3-4b      span      mean     -2             RAND           acc 11.704  9.493 14.044 769
+gemma3-4b      span      mean     -2             RAND chose_literal 10.923  8.843 13.134 769
+gemma3-4b      span      mean     -2             RAND    chose_same 43.563 40.182 47.074 769
+gemma3-4b      span      mean     -2          SYN_LIT           acc 86.702 84.309 89.096 752
+gemma3-4b      span      mean     -2          SYN_LIT chose_literal  4.787  3.324  6.383 752
+gemma3-4b      span      mean     -2          SYN_LIT    chose_same 86.702 84.309 89.096 752
+gemma3-4b      span      mean     -2 ORIG+LIT_CONTEXT  both_correct 28.507 22.624 34.389 221
+gemma3-4b      span      mean     -2              all          mass  0.999  0.999  0.999 769
+gemma3-4b      span      mean     -1      LIT_CONTEXT           acc 85.520 80.543 90.045 221
+gemma3-4b      span      mean     -1      LIT_CONTEXT chose_literal 85.520 80.543 90.045 221
+gemma3-4b      span      mean     -1      LIT_CONTEXT    chose_same  7.692  4.525 11.312 221
+gemma3-4b      span      mean     -1          NEUTRAL           acc 39.922 36.411 43.433 769
+gemma3-4b      span      mean     -1          NEUTRAL chose_literal 48.114 44.603 51.625 769
+gemma3-4b      span      mean     -1          NEUTRAL    chose_same 39.922 36.411 43.433 769
+gemma3-4b      span      mean     -1             ORIG           acc 38.362 34.850 41.743 769
+gemma3-4b      span      mean     -1             ORIG chose_literal 52.016 48.505 55.657 769
+gemma3-4b      span      mean     -1             ORIG    chose_same 38.362 34.850 41.743 769
+gemma3-4b      span      mean     -1             RAND           acc 12.094  9.753 14.434 769
+gemma3-4b      span      mean     -1             RAND chose_literal 10.403  8.322 12.614 769
+gemma3-4b      span      mean     -1             RAND    chose_same 42.783 39.402 46.294 769
+gemma3-4b      span      mean     -1          SYN_LIT           acc 86.968 84.574 89.362 752
+gemma3-4b      span      mean     -1          SYN_LIT chose_literal  4.388  2.926  5.984 752
+gemma3-4b      span      mean     -1          SYN_LIT    chose_same 86.968 84.574 89.362 752
+gemma3-4b      span      mean     -1 ORIG+LIT_CONTEXT  both_correct 28.054 22.172 33.937 221
+gemma3-4b      span      mean     -1              all          mass  0.999  0.999  0.999 769
+gemma3-4b      span      mean      0      LIT_CONTEXT           acc 84.615 79.638 89.140 221
+gemma3-4b      span      mean      0      LIT_CONTEXT chose_literal 84.615 79.638 89.140 221
+gemma3-4b      span      mean      0      LIT_CONTEXT    chose_same  8.145  4.977 11.765 221
+gemma3-4b      span      mean      0          NEUTRAL           acc 41.092 37.581 44.603 769
+gemma3-4b      span      mean      0          NEUTRAL chose_literal 46.034 42.523 49.545 769
+gemma3-4b      span      mean      0          NEUTRAL    chose_same 41.092 37.581 44.603 769
+gemma3-4b      span      mean      0             ORIG           acc 39.532 36.151 42.913 769
+gemma3-4b      span      mean      0             ORIG chose_literal 50.065 46.554 53.576 769
+gemma3-4b      span      mean      0             ORIG    chose_same 39.532 36.151 42.913 769
+gemma3-4b      span      mean      0             RAND           acc 10.793  8.583 13.004 769
+gemma3-4b      span      mean      0             RAND chose_literal 10.533  8.453 12.744 769
+gemma3-4b      span      mean      0             RAND    chose_same 42.783 39.402 46.294 769
+gemma3-4b      span      mean      0          SYN_LIT           acc 86.569 84.043 88.963 752
+gemma3-4b      span      mean      0          SYN_LIT chose_literal  3.989  2.660  5.452 752
+gemma3-4b      span      mean      0          SYN_LIT    chose_same 86.569 84.043 88.963 752
+gemma3-4b      span      mean      0 ORIG+LIT_CONTEXT  both_correct 28.507 22.624 34.842 221
+gemma3-4b      span      mean      0              all          mass  0.999  0.999  0.999 769
+gemma3-4b      span      mean      1      LIT_CONTEXT           acc 85.520 80.543 90.045 221
+gemma3-4b      span      mean      1      LIT_CONTEXT chose_literal 85.520 80.543 90.045 221
+gemma3-4b      span      mean      1      LIT_CONTEXT    chose_same  8.145  4.977 11.765 221
+gemma3-4b      span      mean      1          NEUTRAL           acc 42.653 39.142 46.034 769
+gemma3-4b      span      mean      1          NEUTRAL chose_literal 43.043 39.662 46.554 769
+gemma3-4b      span      mean      1          NEUTRAL    chose_same 42.653 39.142 46.034 769
+gemma3-4b      span      mean      1             ORIG           acc 41.222 37.711 44.733 769
+gemma3-4b      span      mean      1             ORIG chose_literal 47.984 44.473 51.495 769
+gemma3-4b      span      mean      1             ORIG    chose_same 41.222 37.711 44.733 769
+gemma3-4b      span      mean      1             RAND           acc  9.883  7.802 12.094 769
+gemma3-4b      span      mean      1             RAND chose_literal 11.053  8.973 13.264 769
+gemma3-4b      span      mean      1             RAND    chose_same 43.303 39.922 46.814 769
+gemma3-4b      span      mean      1          SYN_LIT           acc 86.037 83.511 88.431 752
+gemma3-4b      span      mean      1          SYN_LIT chose_literal  4.122  2.793  5.585 752
+gemma3-4b      span      mean      1          SYN_LIT    chose_same 86.037 83.511 88.431 752
+gemma3-4b      span      mean      1 ORIG+LIT_CONTEXT  both_correct 30.317 24.434 36.652 221
+gemma3-4b      span      mean      1              all          mass  0.999  0.999  0.999 769
+gemma3-4b      span      mean      2      LIT_CONTEXT           acc 85.520 80.543 90.045 221
+gemma3-4b      span      mean      2      LIT_CONTEXT chose_literal 85.520 80.543 90.045 221
+gemma3-4b      span      mean      2      LIT_CONTEXT    chose_same  8.145  4.977 11.765 221
+gemma3-4b      span      mean      2          NEUTRAL           acc 42.653 39.142 46.164 769
+gemma3-4b      span      mean      2          NEUTRAL chose_literal 42.523 39.012 46.034 769
+gemma3-4b      span      mean      2          NEUTRAL    chose_same 42.653 39.142 46.164 769
+gemma3-4b      span      mean      2             ORIG           acc 41.352 37.841 44.863 769
+gemma3-4b      span      mean      2             ORIG chose_literal 47.464 43.953 50.975 769
+gemma3-4b      span      mean      2             ORIG    chose_same 41.352 37.841 44.863 769
+gemma3-4b      span      mean      2             RAND           acc  9.103  7.152 11.183 769
+gemma3-4b      span      mean      2             RAND chose_literal 10.923  8.843 13.134 769
+gemma3-4b      span      mean      2             RAND    chose_same 44.343 40.832 47.854 769
+gemma3-4b      span      mean      2          SYN_LIT           acc 85.771 83.245 88.298 752
+gemma3-4b      span      mean      2          SYN_LIT chose_literal  4.255  2.793  5.718 752
+gemma3-4b      span      mean      2          SYN_LIT    chose_same 85.771 83.245 88.298 752
+gemma3-4b      span      mean      2 ORIG+LIT_CONTEXT  both_correct 33.032 26.697 39.367 221
+gemma3-4b      span      mean      2              all          mass  0.999  0.999  0.999 769
+gemma3-4b      span      mean      4      LIT_CONTEXT           acc 84.163 79.186 88.688 221
+gemma3-4b      span      mean      4      LIT_CONTEXT chose_literal 84.163 79.186 88.688 221
+gemma3-4b      span      mean      4      LIT_CONTEXT    chose_same  9.502  5.882 13.575 221
+gemma3-4b      span      mean      4          NEUTRAL           acc 40.702 37.191 44.213 769
+gemma3-4b      span      mean      4          NEUTRAL chose_literal 43.173 39.662 46.684 769
+gemma3-4b      span      mean      4          NEUTRAL    chose_same 40.702 37.191 44.213 769
+gemma3-4b      span      mean      4             ORIG           acc 41.482 37.971 44.993 769
+gemma3-4b      span      mean      4             ORIG chose_literal 46.164 42.653 49.675 769
+gemma3-4b      span      mean      4             ORIG    chose_same 41.482 37.971 44.993 769
+gemma3-4b      span      mean      4             RAND           acc  7.802  5.982  9.753 769
+gemma3-4b      span      mean      4             RAND chose_literal 11.183  9.103 13.397 769
+gemma3-4b      span      mean      4             RAND    chose_same 45.124 41.612 48.505 769
+gemma3-4b      span      mean      4          SYN_LIT           acc 85.638 83.112 88.032 752
+gemma3-4b      span      mean      4          SYN_LIT chose_literal  4.388  2.926  5.851 752
+gemma3-4b      span      mean      4          SYN_LIT    chose_same 85.638 83.112 88.032 752
+gemma3-4b      span      mean      4 ORIG+LIT_CONTEXT  both_correct 33.484 27.602 39.819 221
+gemma3-4b      span      mean      4              all          mass  0.999  0.999  0.999 769
+gemma3-4b      span      mean      8      LIT_CONTEXT           acc 85.520 80.543 90.045 221
+gemma3-4b      span      mean      8      LIT_CONTEXT chose_literal 85.520 80.543 90.045 221
+gemma3-4b      span      mean      8      LIT_CONTEXT    chose_same  8.145  4.525 11.765 221
+gemma3-4b      span      mean      8          NEUTRAL           acc 39.272 35.891 42.783 769
+gemma3-4b      span      mean      8          NEUTRAL chose_literal 45.774 42.263 49.285 769
+gemma3-4b      span      mean      8          NEUTRAL    chose_same 39.272 35.891 42.783 769
+gemma3-4b      span      mean      8             ORIG           acc 39.402 35.891 42.783 769
+gemma3-4b      span      mean      8             ORIG chose_literal 47.464 43.953 50.975 769
+gemma3-4b      span      mean      8             ORIG    chose_same 39.402 35.891 42.783 769
+gemma3-4b      span      mean      8             RAND           acc  4.811  3.381  6.372 769
+gemma3-4b      span      mean      8             RAND chose_literal 11.053  8.973 13.394 769
+gemma3-4b      span      mean      8             RAND    chose_same 47.724 44.213 51.235 769
+gemma3-4b      span      mean      8          SYN_LIT           acc 85.106 82.580 87.633 752
+gemma3-4b      span      mean      8          SYN_LIT chose_literal  4.255  2.793  5.718 752
+gemma3-4b      span      mean      8          SYN_LIT    chose_same 85.106 82.580 87.633 752
+gemma3-4b      span      mean      8 ORIG+LIT_CONTEXT  both_correct 31.674 25.792 38.009 221
+gemma3-4b      span      mean      8              all          mass  0.999  0.999  0.999 769
+gemma3-4b      span    random     -8      LIT_CONTEXT           acc 87.330 82.805 91.403 221
+gemma3-4b      span    random     -8      LIT_CONTEXT chose_literal 87.330 82.805 91.403 221
+gemma3-4b      span    random     -8      LIT_CONTEXT    chose_same  7.240  4.072 10.860 221
+gemma3-4b      span    random     -8          NEUTRAL           acc 36.541 33.160 39.922 769
+gemma3-4b      span    random     -8          NEUTRAL chose_literal 50.715 47.204 54.226 769
+gemma3-4b      span    random     -8          NEUTRAL    chose_same 36.541 33.160 39.922 769
+gemma3-4b      span    random     -8             ORIG           acc 37.191 33.680 40.572 769
+gemma3-4b      span    random     -8             ORIG chose_literal 50.325 46.944 53.836 769
+gemma3-4b      span    random     -8             ORIG    chose_same 37.191 33.680 40.572 769
+gemma3-4b      span    random     -8             RAND           acc  4.291  2.988  5.722 769
+gemma3-4b      span    random     -8             RAND chose_literal 11.183  8.973 13.524 769
+gemma3-4b      span    random     -8             RAND    chose_same 48.375 44.863 51.886 769
+gemma3-4b      span    random     -8          SYN_LIT           acc 84.973 82.447 87.500 752
+gemma3-4b      span    random     -8          SYN_LIT chose_literal  4.255  2.793  5.851 752
+gemma3-4b      span    random     -8          SYN_LIT    chose_same 84.973 82.447 87.500 752
+gemma3-4b      span    random     -8 ORIG+LIT_CONTEXT  both_correct 31.222 25.339 37.557 221
+gemma3-4b      span    random     -8              all          mass  0.999  0.999  0.999 769
+gemma3-4b      span    random     -4      LIT_CONTEXT           acc 86.878 82.353 90.950 221
+gemma3-4b      span    random     -4      LIT_CONTEXT chose_literal 86.878 82.353 90.950 221
+gemma3-4b      span    random     -4      LIT_CONTEXT    chose_same  7.240  4.072 10.860 221
+gemma3-4b      span    random     -4          NEUTRAL           acc 36.671 33.290 40.052 769
+gemma3-4b      span    random     -4          NEUTRAL chose_literal 50.715 47.074 54.226 769
+gemma3-4b      span    random     -4          NEUTRAL    chose_same 36.671 33.290 40.052 769
+gemma3-4b      span    random     -4             ORIG           acc 37.191 33.680 40.572 769
+gemma3-4b      span    random     -4             ORIG chose_literal 50.325 46.814 53.836 769
+gemma3-4b      span    random     -4             ORIG    chose_same 37.191 33.680 40.572 769
+gemma3-4b      span    random     -4             RAND           acc  4.161  2.861  5.592 769
+gemma3-4b      span    random     -4             RAND chose_literal 11.573  9.363 13.914 769
+gemma3-4b      span    random     -4             RAND    chose_same 48.375 44.863 51.886 769
+gemma3-4b      span    random     -4          SYN_LIT           acc 84.707 82.181 87.234 752
+gemma3-4b      span    random     -4          SYN_LIT chose_literal  4.388  2.926  5.984 752
+gemma3-4b      span    random     -4          SYN_LIT    chose_same 84.707 82.181 87.234 752
+gemma3-4b      span    random     -4 ORIG+LIT_CONTEXT  both_correct 30.769 24.887 37.104 221
+gemma3-4b      span    random     -4              all          mass  0.999  0.999  0.999 769
+gemma3-4b      span    random     -2      LIT_CONTEXT           acc 85.973 80.995 90.498 221
+gemma3-4b      span    random     -2      LIT_CONTEXT chose_literal 85.973 80.995 90.498 221
+gemma3-4b      span    random     -2      LIT_CONTEXT    chose_same  8.597  4.977 12.217 221
+gemma3-4b      span    random     -2          NEUTRAL           acc 36.281 32.900 39.662 769
+gemma3-4b      span    random     -2          NEUTRAL chose_literal 50.195 46.554 53.706 769
+gemma3-4b      span    random     -2          NEUTRAL    chose_same 36.281 32.900 39.662 769
+gemma3-4b      span    random     -2             ORIG           acc 37.451 33.940 40.832 769
+gemma3-4b      span    random     -2             ORIG chose_literal 50.455 47.074 53.966 769
+gemma3-4b      span    random     -2             ORIG    chose_same 37.451 33.940 40.832 769
+gemma3-4b      span    random     -2             RAND           acc  4.941  3.511  6.502 769
+gemma3-4b      span    random     -2             RAND chose_literal 11.573  9.363 13.914 769
+gemma3-4b      span    random     -2             RAND    chose_same 48.635 45.124 52.146 769
+gemma3-4b      span    random     -2          SYN_LIT           acc 84.707 82.181 87.234 752
+gemma3-4b      span    random     -2          SYN_LIT chose_literal  4.388  2.926  5.984 752
+gemma3-4b      span    random     -2          SYN_LIT    chose_same 84.707 82.181 87.234 752
+gemma3-4b      span    random     -2 ORIG+LIT_CONTEXT  both_correct 29.412 23.529 35.747 221
+gemma3-4b      span    random     -2              all          mass  0.999  0.999  0.999 769
+gemma3-4b      span    random      2      LIT_CONTEXT           acc 88.688 84.163 92.760 221
+gemma3-4b      span    random      2      LIT_CONTEXT chose_literal 88.688 84.163 92.760 221
+gemma3-4b      span    random      2      LIT_CONTEXT    chose_same  6.335  3.167  9.955 221
+gemma3-4b      span    random      2          NEUTRAL           acc 33.030 29.779 36.411 769
+gemma3-4b      span    random      2          NEUTRAL chose_literal 54.746 51.235 58.257 769
+gemma3-4b      span    random      2          NEUTRAL    chose_same 33.030 29.779 36.411 769
+gemma3-4b      span    random      2             ORIG           acc 35.241 31.860 38.622 769
+gemma3-4b      span    random      2             ORIG chose_literal 55.787 52.276 59.298 769
+gemma3-4b      span    random      2             ORIG    chose_same 35.241 31.860 38.622 769
+gemma3-4b      span    random      2             RAND           acc 11.313  9.233 13.654 769
+gemma3-4b      span    random      2             RAND chose_literal 10.273  8.192 12.484 769
+gemma3-4b      span    random      2             RAND    chose_same 44.343 40.962 47.854 769
+gemma3-4b      span    random      2          SYN_LIT           acc 86.037 83.511 88.431 752
+gemma3-4b      span    random      2          SYN_LIT chose_literal  4.255  2.793  5.851 752
+gemma3-4b      span    random      2          SYN_LIT    chose_same 86.037 83.511 88.431 752
+gemma3-4b      span    random      2 ORIG+LIT_CONTEXT  both_correct 28.054 22.172 33.937 221
+gemma3-4b      span    random      2              all          mass  0.999  0.999  0.999 769
+gemma3-4b      span    random      8      LIT_CONTEXT           acc 88.235 83.710 92.308 221
+gemma3-4b      span    random      8      LIT_CONTEXT chose_literal 88.235 83.710 92.308 221
+gemma3-4b      span    random      8      LIT_CONTEXT    chose_same  6.335  3.167  9.514 221
+gemma3-4b      span    random      8          NEUTRAL           acc 32.510 29.259 35.761 769
+gemma3-4b      span    random      8          NEUTRAL chose_literal 55.527 52.016 58.908 769
+gemma3-4b      span    random      8          NEUTRAL    chose_same 32.510 29.259 35.761 769
+gemma3-4b      span    random      8             ORIG           acc 33.160 29.779 36.411 769
+gemma3-4b      span    random      8             ORIG chose_literal 57.607 54.096 61.118 769
+gemma3-4b      span    random      8             ORIG    chose_same 33.160 29.779 36.411 769
+gemma3-4b      span    random      8             RAND           acc  6.762  5.072  8.583 769
+gemma3-4b      span    random      8             RAND chose_literal 11.053  8.973 13.394 769
+gemma3-4b      span    random      8             RAND    chose_same 41.743 38.231 45.254 769
+gemma3-4b      span    random      8          SYN_LIT           acc 84.309 81.649 86.835 752
+gemma3-4b      span    random      8          SYN_LIT chose_literal  4.654  3.191  6.250 752
+gemma3-4b      span    random      8          SYN_LIT    chose_same 84.309 81.649 86.835 752
+gemma3-4b      span    random      8 ORIG+LIT_CONTEXT  both_correct 28.507 22.624 34.842 221
+gemma3-4b      span    random      8              all          mass  0.999  0.999  0.999 769
+ qwen3-4b from_span      mean     -8      LIT_CONTEXT           acc 84.163 79.186 88.688 221
+ qwen3-4b from_span      mean     -8      LIT_CONTEXT chose_literal 84.163 79.186 88.688 221
+ qwen3-4b from_span      mean     -8      LIT_CONTEXT    chose_same  8.145  4.977 11.765 221
+ qwen3-4b from_span      mean     -8          NEUTRAL           acc 32.640 29.259 35.891 769
+ qwen3-4b from_span      mean     -8          NEUTRAL chose_literal 53.706 50.195 57.347 769
+ qwen3-4b from_span      mean     -8          NEUTRAL    chose_same 32.640 29.259 35.891 769
+ qwen3-4b from_span      mean     -8             ORIG           acc 33.550 30.169 36.931 769
+ qwen3-4b from_span      mean     -8             ORIG chose_literal 52.926 49.415 56.437 769
+ qwen3-4b from_span      mean     -8             ORIG    chose_same 33.550 30.169 36.931 769
+ qwen3-4b from_span      mean     -8             RAND           acc 21.196 18.336 24.187 769
+ qwen3-4b from_span      mean     -8             RAND chose_literal 16.125 13.524 18.726 769
+ qwen3-4b from_span      mean     -8             RAND    chose_same 35.631 32.380 39.142 769
+ qwen3-4b from_span      mean     -8          SYN_LIT           acc 77.660 74.734 80.585 752
+ qwen3-4b from_span      mean     -8          SYN_LIT chose_literal  7.447  5.585  9.309 752
+ qwen3-4b from_span      mean     -8          SYN_LIT    chose_same 77.660 74.734 80.585 752
+ qwen3-4b from_span      mean     -8 ORIG+LIT_CONTEXT  both_correct 29.864 23.982 35.747 221
+ qwen3-4b from_span      mean     -8              all          mass  0.997  0.997  0.997 769
+ qwen3-4b from_span      mean     -4      LIT_CONTEXT           acc 86.878 82.353 90.950 221
+ qwen3-4b from_span      mean     -4      LIT_CONTEXT chose_literal 86.878 82.353 90.950 221
+ qwen3-4b from_span      mean     -4      LIT_CONTEXT    chose_same  7.692  4.525 11.312 221
+ qwen3-4b from_span      mean     -4          NEUTRAL           acc 35.241 31.860 38.622 769
+ qwen3-4b from_span      mean     -4          NEUTRAL chose_literal 55.137 51.625 58.648 769
+ qwen3-4b from_span      mean     -4          NEUTRAL    chose_same 35.241 31.860 38.622 769
+ qwen3-4b from_span      mean     -4             ORIG           acc 36.931 33.550 40.312 769
+ qwen3-4b from_span      mean     -4             ORIG chose_literal 54.746 51.235 58.257 769
+ qwen3-4b from_span      mean     -4             ORIG    chose_same 36.931 33.550 40.312 769
+ qwen3-4b from_span      mean     -4             RAND           acc 14.694 12.224 17.165 769
+ qwen3-4b from_span      mean     -4             RAND chose_literal 14.954 12.484 17.555 769
+ qwen3-4b from_span      mean     -4             RAND    chose_same 43.043 39.532 46.554 769
+ qwen3-4b from_span      mean     -4          SYN_LIT           acc 86.170 83.644 88.564 752
+ qwen3-4b from_span      mean     -4          SYN_LIT chose_literal  5.851  4.255  7.580 752
+ qwen3-4b from_span      mean     -4          SYN_LIT    chose_same 86.170 83.644 88.564 752
+ qwen3-4b from_span      mean     -4 ORIG+LIT_CONTEXT  both_correct 36.652 30.317 42.986 221
+ qwen3-4b from_span      mean     -4              all          mass  1.000  1.000  1.000 769
+ qwen3-4b from_span      mean     -2      LIT_CONTEXT           acc 85.973 81.448 90.057 221
+ qwen3-4b from_span      mean     -2      LIT_CONTEXT chose_literal 85.973 81.448 90.057 221
+ qwen3-4b from_span      mean     -2      LIT_CONTEXT    chose_same  9.955  6.335 14.027 221
+ qwen3-4b from_span      mean     -2          NEUTRAL           acc 40.182 36.671 43.563 769
+ qwen3-4b from_span      mean     -2          NEUTRAL chose_literal 50.195 46.684 53.836 769
+ qwen3-4b from_span      mean     -2          NEUTRAL    chose_same 40.182 36.671 43.563 769
+ qwen3-4b from_span      mean     -2             ORIG           acc 41.612 38.101 44.993 769
+ qwen3-4b from_span      mean     -2             ORIG chose_literal 49.675 46.164 53.316 769
+ qwen3-4b from_span      mean     -2             ORIG    chose_same 41.612 38.101 44.993 769
+ qwen3-4b from_span      mean     -2             RAND           acc 13.914 11.443 16.385 769
+ qwen3-4b from_span      mean     -2             RAND chose_literal 12.484 10.143 14.824 769
+ qwen3-4b from_span      mean     -2             RAND    chose_same 47.074 43.563 50.585 769
+ qwen3-4b from_span      mean     -2          SYN_LIT           acc 86.835 84.309 89.229 752
+ qwen3-4b from_span      mean     -2          SYN_LIT chose_literal  6.117  4.521  7.846 752
+ qwen3-4b from_span      mean     -2          SYN_LIT    chose_same 86.835 84.309 89.229 752
+ qwen3-4b from_span      mean     -2 ORIG+LIT_CONTEXT  both_correct 37.104 30.769 43.439 221
+ qwen3-4b from_span      mean     -2              all          mass  1.000  1.000  1.000 769
+ qwen3-4b from_span      mean     -1      LIT_CONTEXT           acc 83.710 78.733 88.235 221
+ qwen3-4b from_span      mean     -1      LIT_CONTEXT chose_literal 83.710 78.733 88.235 221
+ qwen3-4b from_span      mean     -1      LIT_CONTEXT    chose_same 11.312  7.240 15.837 221
+ qwen3-4b from_span      mean     -1          NEUTRAL           acc 44.213 40.702 47.724 769
+ qwen3-4b from_span      mean     -1          NEUTRAL chose_literal 46.034 42.523 49.675 769
+ qwen3-4b from_span      mean     -1          NEUTRAL    chose_same 44.213 40.702 47.724 769
+ qwen3-4b from_span      mean     -1             ORIG           acc 44.993 41.482 48.505 769
+ qwen3-4b from_span      mean     -1             ORIG chose_literal 45.384 41.873 48.895 769
+ qwen3-4b from_span      mean     -1             ORIG    chose_same 44.993 41.482 48.505 769
+ qwen3-4b from_span      mean     -1             RAND           acc 13.394 11.053 15.865 769
+ qwen3-4b from_span      mean     -1             RAND chose_literal 11.183  8.973 13.394 769
+ qwen3-4b from_span      mean     -1             RAND    chose_same 48.635 45.124 52.146 769
+ qwen3-4b from_span      mean     -1          SYN_LIT           acc 88.165 85.771 90.426 752
+ qwen3-4b from_span      mean     -1          SYN_LIT chose_literal  5.452  3.856  7.048 752
+ qwen3-4b from_span      mean     -1          SYN_LIT    chose_same 88.165 85.771 90.426 752
+ qwen3-4b from_span      mean     -1 ORIG+LIT_CONTEXT  both_correct 39.819 33.484 46.154 221
+ qwen3-4b from_span      mean     -1              all          mass  1.000  1.000  1.000 769
+ qwen3-4b from_span      mean      0      LIT_CONTEXT           acc 82.353 76.923 87.330 221
+ qwen3-4b from_span      mean      0      LIT_CONTEXT chose_literal 82.353 76.923 87.330 221
+ qwen3-4b from_span      mean      0      LIT_CONTEXT    chose_same 12.670  8.597 17.195 221
+ qwen3-4b from_span      mean      0          NEUTRAL           acc 47.334 43.693 50.845 769
+ qwen3-4b from_span      mean      0          NEUTRAL chose_literal 41.873 38.362 45.384 769
+ qwen3-4b from_span      mean      0          NEUTRAL    chose_same 47.334 43.693 50.845 769
+ qwen3-4b from_span      mean      0             ORIG           acc 48.635 45.124 52.146 769
+ qwen3-4b from_span      mean      0             ORIG chose_literal 40.312 36.801 43.823 769
+ qwen3-4b from_span      mean      0             ORIG    chose_same 48.635 45.124 52.146 769
+ qwen3-4b from_span      mean      0             RAND           acc 11.704  9.493 14.044 769
+ qwen3-4b from_span      mean      0             RAND chose_literal 10.143  8.062 12.354 769
+ qwen3-4b from_span      mean      0             RAND    chose_same 51.365 47.854 54.876 769
+ qwen3-4b from_span      mean      0          SYN_LIT           acc 89.229 86.968 91.356 752
+ qwen3-4b from_span      mean      0          SYN_LIT chose_literal  4.521  3.059  5.984 752
+ qwen3-4b from_span      mean      0          SYN_LIT    chose_same 89.229 86.968 91.356 752
+ qwen3-4b from_span      mean      0 ORIG+LIT_CONTEXT  both_correct 39.819 33.484 46.154 221
+ qwen3-4b from_span      mean      0              all          mass  1.000  1.000  1.000 769
+ qwen3-4b from_span      mean      1      LIT_CONTEXT           acc 80.543 75.113 85.520 221
+ qwen3-4b from_span      mean      1      LIT_CONTEXT chose_literal 80.543 75.113 85.520 221
+ qwen3-4b from_span      mean      1      LIT_CONTEXT    chose_same 14.027  9.502 19.005 221
+ qwen3-4b from_span      mean      1          NEUTRAL           acc 49.805 46.164 53.316 769
+ qwen3-4b from_span      mean      1          NEUTRAL chose_literal 39.142 35.761 42.526 769
+ qwen3-4b from_span      mean      1          NEUTRAL    chose_same 49.805 46.164 53.316 769
+ qwen3-4b from_span      mean      1             ORIG           acc 50.585 47.074 54.096 769
+ qwen3-4b from_span      mean      1             ORIG chose_literal 37.971 34.590 41.482 769
+ qwen3-4b from_span      mean      1             ORIG    chose_same 50.585 47.074 54.096 769
+ qwen3-4b from_span      mean      1             RAND           acc 10.793  8.583 13.004 769
+ qwen3-4b from_span      mean      1             RAND chose_literal  8.973  7.022 11.053 769
+ qwen3-4b from_span      mean      1             RAND    chose_same 53.056 49.675 56.567 769
+ qwen3-4b from_span      mean      1          SYN_LIT           acc 88.830 86.569 90.957 752
+ qwen3-4b from_span      mean      1          SYN_LIT chose_literal  4.787  3.324  6.383 752
+ qwen3-4b from_span      mean      1          SYN_LIT    chose_same 88.830 86.569 90.957 752
+ qwen3-4b from_span      mean      1 ORIG+LIT_CONTEXT  both_correct 40.724 33.937 47.059 221
+ qwen3-4b from_span      mean      1              all          mass  1.000  1.000  1.000 769
+ qwen3-4b from_span      mean      2      LIT_CONTEXT           acc 79.186 73.756 84.163 221
+ qwen3-4b from_span      mean      2      LIT_CONTEXT chose_literal 79.186 73.756 84.163 221
+ qwen3-4b from_span      mean      2      LIT_CONTEXT    chose_same 15.837 11.312 20.814 221
+ qwen3-4b from_span      mean      2          NEUTRAL           acc 50.715 47.204 54.226 769
+ qwen3-4b from_span      mean      2          NEUTRAL chose_literal 37.451 34.070 40.832 769
+ qwen3-4b from_span      mean      2          NEUTRAL    chose_same 50.715 47.204 54.226 769
+ qwen3-4b from_span      mean      2             ORIG           acc 52.146 48.635 55.530 769
+ qwen3-4b from_span      mean      2             ORIG chose_literal 36.411 33.030 39.792 769
+ qwen3-4b from_span      mean      2             ORIG    chose_same 52.146 48.635 55.530 769
+ qwen3-4b from_span      mean      2             RAND           acc  9.103  7.152 11.183 769
+ qwen3-4b from_span      mean      2             RAND chose_literal  8.192  6.242 10.143 769
+ qwen3-4b from_span      mean      2             RAND    chose_same 54.876 51.365 58.388 769
+ qwen3-4b from_span      mean      2          SYN_LIT           acc 88.298 85.904 90.559 752
+ qwen3-4b from_span      mean      2          SYN_LIT chose_literal  5.053  3.590  6.649 752
+ qwen3-4b from_span      mean      2          SYN_LIT    chose_same 88.298 85.904 90.559 752
+ qwen3-4b from_span      mean      2 ORIG+LIT_CONTEXT  both_correct 40.724 33.937 47.059 221
+ qwen3-4b from_span      mean      2              all          mass  1.000  1.000  1.000 769
+ qwen3-4b from_span      mean      4      LIT_CONTEXT           acc 77.828 71.946 83.258 221
+ qwen3-4b from_span      mean      4      LIT_CONTEXT chose_literal 77.828 71.946 83.258 221
+ qwen3-4b from_span      mean      4      LIT_CONTEXT    chose_same 16.742 12.217 21.719 221
+ qwen3-4b from_span      mean      4          NEUTRAL           acc 50.585 47.074 54.096 769
+ qwen3-4b from_span      mean      4          NEUTRAL chose_literal 36.671 33.290 40.052 769
+ qwen3-4b from_span      mean      4          NEUTRAL    chose_same 50.585 47.074 54.096 769
+ qwen3-4b from_span      mean      4             ORIG           acc 53.316 49.805 56.827 769
+ qwen3-4b from_span      mean      4             ORIG chose_literal 34.200 30.949 37.581 769
+ qwen3-4b from_span      mean      4             ORIG    chose_same 53.316 49.805 56.827 769
+ qwen3-4b from_span      mean      4             RAND           acc  5.722  4.161  7.412 769
+ qwen3-4b from_span      mean      4             RAND chose_literal  8.713  6.762 10.793 769
+ qwen3-4b from_span      mean      4             RAND    chose_same 55.397 51.886 58.908 769
+ qwen3-4b from_span      mean      4          SYN_LIT           acc 86.702 84.176 89.096 752
+ qwen3-4b from_span      mean      4          SYN_LIT chose_literal  5.851  4.255  7.580 752
+ qwen3-4b from_span      mean      4          SYN_LIT    chose_same 86.702 84.176 89.096 752
+ qwen3-4b from_span      mean      4 ORIG+LIT_CONTEXT  both_correct 42.534 35.747 48.869 221
+ qwen3-4b from_span      mean      4              all          mass  1.000  1.000  1.000 769
+ qwen3-4b from_span      mean      8      LIT_CONTEXT           acc 64.253 57.919 70.588 221
+ qwen3-4b from_span      mean      8      LIT_CONTEXT chose_literal 64.253 57.919 70.588 221
+ qwen3-4b from_span      mean      8      LIT_CONTEXT    chose_same 14.932 10.407 19.910 221
+ qwen3-4b from_span      mean      8          NEUTRAL           acc 42.003 38.492 45.514 769
+ qwen3-4b from_span      mean      8          NEUTRAL chose_literal 31.339 28.088 34.590 769
+ qwen3-4b from_span      mean      8          NEUTRAL    chose_same 42.003 38.492 45.514 769
+ qwen3-4b from_span      mean      8             ORIG           acc 44.603 41.092 48.114 769
+ qwen3-4b from_span      mean      8             ORIG chose_literal 28.869 25.748 32.120 769
+ qwen3-4b from_span      mean      8             ORIG    chose_same 44.603 41.092 48.114 769
+ qwen3-4b from_span      mean      8             RAND           acc  2.861  1.691  4.031 769
+ qwen3-4b from_span      mean      8             RAND chose_literal 10.793  8.713 13.004 769
+ qwen3-4b from_span      mean      8             RAND    chose_same 47.464 43.953 50.975 769
+ qwen3-4b from_span      mean      8          SYN_LIT           acc 66.489 63.032 69.681 752
+ qwen3-4b from_span      mean      8          SYN_LIT chose_literal  8.910  6.915 10.904 752
+ qwen3-4b from_span      mean      8          SYN_LIT    chose_same 66.489 63.032 69.681 752
+ qwen3-4b from_span      mean      8 ORIG+LIT_CONTEXT  both_correct 27.602 21.719 33.484 221
+ qwen3-4b from_span      mean      8              all          mass  1.000  1.000  1.000 769
+ qwen3-4b from_span    random     -8      LIT_CONTEXT           acc 85.973 80.995 90.498 221
+ qwen3-4b from_span    random     -8      LIT_CONTEXT chose_literal 85.973 80.995 90.498 221
+ qwen3-4b from_span    random     -8      LIT_CONTEXT    chose_same  7.692  4.525 11.312 221
+ qwen3-4b from_span    random     -8          NEUTRAL           acc 34.330 30.949 37.581 769
+ qwen3-4b from_span    random     -8          NEUTRAL chose_literal 52.016 48.505 55.527 769
+ qwen3-4b from_span    random     -8          NEUTRAL    chose_same 34.330 30.949 37.581 769
+ qwen3-4b from_span    random     -8             ORIG           acc 39.532 36.021 42.913 769
+ qwen3-4b from_span    random     -8             ORIG chose_literal 48.505 44.993 52.016 769
+ qwen3-4b from_span    random     -8             ORIG    chose_same 39.532 36.021 42.913 769
+ qwen3-4b from_span    random     -8             RAND           acc 13.654 11.313 16.125 769
+ qwen3-4b from_span    random     -8             RAND chose_literal 13.134 10.793 15.475 769
+ qwen3-4b from_span    random     -8             RAND    chose_same 43.173 39.662 46.684 769
+ qwen3-4b from_span    random     -8          SYN_LIT           acc 83.112 80.452 85.638 752
+ qwen3-4b from_span    random     -8          SYN_LIT chose_literal  6.782  5.053  8.644 752
+ qwen3-4b from_span    random     -8          SYN_LIT    chose_same 83.112 80.452 85.638 752
+ qwen3-4b from_span    random     -8 ORIG+LIT_CONTEXT  both_correct 34.842 28.507 41.176 221
+ qwen3-4b from_span    random     -8              all          mass  0.999  0.999  0.999 769
+ qwen3-4b from_span    random     -2      LIT_CONTEXT           acc 82.353 76.923 87.330 221
+ qwen3-4b from_span    random     -2      LIT_CONTEXT chose_literal 82.353 76.923 87.330 221
+ qwen3-4b from_span    random     -2      LIT_CONTEXT    chose_same 13.122  9.050 17.647 221
+ qwen3-4b from_span    random     -2          NEUTRAL           acc 45.644 42.003 49.155 769
+ qwen3-4b from_span    random     -2          NEUTRAL chose_literal 43.823 40.312 47.334 769
+ qwen3-4b from_span    random     -2          NEUTRAL    chose_same 45.644 42.003 49.155 769
+ qwen3-4b from_span    random     -2             ORIG           acc 47.854 44.343 51.365 769
+ qwen3-4b from_span    random     -2             ORIG chose_literal 41.743 38.231 45.254 769
+ qwen3-4b from_span    random     -2             ORIG    chose_same 47.854 44.343 51.365 769
+ qwen3-4b from_span    random     -2             RAND           acc  9.233  7.282 11.313 769
+ qwen3-4b from_span    random     -2             RAND chose_literal 10.143  8.062 12.354 769
+ qwen3-4b from_span    random     -2             RAND    chose_same 52.536 49.025 56.047 769
+ qwen3-4b from_span    random     -2          SYN_LIT           acc 89.096 86.835 91.223 752
+ qwen3-4b from_span    random     -2          SYN_LIT chose_literal  4.388  2.926  5.851 752
+ qwen3-4b from_span    random     -2          SYN_LIT    chose_same 89.096 86.835 91.223 752
+ qwen3-4b from_span    random     -2 ORIG+LIT_CONTEXT  both_correct 38.009 31.674 44.796 221
+ qwen3-4b from_span    random     -2              all          mass  1.000  1.000  1.000 769
+ qwen3-4b from_span    random      2      LIT_CONTEXT           acc 82.353 76.923 87.330 221
+ qwen3-4b from_span    random      2      LIT_CONTEXT chose_literal 82.353 76.923 87.330 221
+ qwen3-4b from_span    random      2      LIT_CONTEXT    chose_same 12.217  8.145 16.742 221
+ qwen3-4b from_span    random      2          NEUTRAL           acc 46.424 42.783 49.935 769
+ qwen3-4b from_span    random      2          NEUTRAL chose_literal 41.873 38.362 45.384 769
+ qwen3-4b from_span    random      2          NEUTRAL    chose_same 46.424 42.783 49.935 769
+ qwen3-4b from_span    random      2             ORIG           acc 48.114 44.603 51.625 769
+ qwen3-4b from_span    random      2             ORIG chose_literal 40.962 37.581 44.473 769
+ qwen3-4b from_span    random      2             ORIG    chose_same 48.114 44.603 51.625 769
+ qwen3-4b from_span    random      2             RAND           acc 16.385 13.784 19.116 769
+ qwen3-4b from_span    random      2             RAND chose_literal  9.623  7.542 11.834 769
+ qwen3-4b from_span    random      2             RAND    chose_same 50.065 46.554 53.576 769
+ qwen3-4b from_span    random      2          SYN_LIT           acc 88.298 86.037 90.559 752
+ qwen3-4b from_span    random      2          SYN_LIT chose_literal  5.452  3.856  7.181 752
+ qwen3-4b from_span    random      2          SYN_LIT    chose_same 88.298 86.037 90.559 752
+ qwen3-4b from_span    random      2 ORIG+LIT_CONTEXT  both_correct 41.176 34.389 47.511 221
+ qwen3-4b from_span    random      2              all          mass  1.000  1.000  1.000 769
+ qwen3-4b from_span    random      8      LIT_CONTEXT           acc 78.733 73.303 84.163 221
+ qwen3-4b from_span    random      8      LIT_CONTEXT chose_literal 78.733 73.303 84.163 221
+ qwen3-4b from_span    random      8      LIT_CONTEXT    chose_same 10.407  6.787 14.480 221
+ qwen3-4b from_span    random      8          NEUTRAL           acc 37.191 33.680 40.702 769
+ qwen3-4b from_span    random      8          NEUTRAL chose_literal 46.424 42.913 49.935 769
+ qwen3-4b from_span    random      8          NEUTRAL    chose_same 37.191 33.680 40.702 769
+ qwen3-4b from_span    random      8             ORIG           acc 41.482 38.101 44.993 769
+ qwen3-4b from_span    random      8             ORIG chose_literal 43.303 39.792 46.814 769
+ qwen3-4b from_span    random      8             ORIG    chose_same 41.482 38.101 44.993 769
+ qwen3-4b from_span    random      8             RAND           acc  1.300  0.520  2.211 769
+ qwen3-4b from_span    random      8             RAND chose_literal 13.394 11.053 15.865 769
+ qwen3-4b from_span    random      8             RAND    chose_same 46.034 42.523 49.675 769
+ qwen3-4b from_span    random      8          SYN_LIT           acc 79.787 76.995 82.580 752
+ qwen3-4b from_span    random      8          SYN_LIT chose_literal  8.112  6.250 10.106 752
+ qwen3-4b from_span    random      8          SYN_LIT    chose_same 79.787 76.995 82.580 752
+ qwen3-4b from_span    random      8 ORIG+LIT_CONTEXT  both_correct 35.747 29.412 42.081 221
+ qwen3-4b from_span    random      8              all          mass  0.836  0.829  0.843 769
+
+=== steer_effect: chosen alpha minus alpha = 0, p.p., paired by idiom, 95% CI (test idioms)
+    model positions  alpha                   direction                        metric  value     lo     hi   n  ci_excludes_0
+gemma3-4b      span   -4.0                        mean                      acc ORIG -2.861 -4.811 -1.040 769           True
+gemma3-4b      span   -4.0                        mean                   acc NEUTRAL -5.332 -7.542 -3.251 769           True
+gemma3-4b      span   -4.0                        mean               acc LIT_CONTEXT  4.072  1.810  6.787 221           True
+gemma3-4b      span   -4.0                        mean                   acc SYN_LIT  0.266 -1.064  1.596 752          False
+gemma3-4b      span   -4.0                        mean                      acc RAND -0.390 -2.341  1.430 769          False
+gemma3-4b      span   -4.0                        mean         chose literal on ORIG  3.641  1.691  5.592 769           True
+gemma3-4b      span   -4.0                        mean both correct ORIG+LIT_CONTEXT  0.905 -3.167  4.977 221          False
+gemma3-4b      span   -4.0                      random                      acc ORIG -2.341 -4.421 -0.260 769           True
+gemma3-4b      span   -4.0                      random                   acc NEUTRAL -4.421 -6.502 -2.341 769           True
+gemma3-4b      span   -4.0                      random               acc LIT_CONTEXT  2.262 -0.452  5.430 221          False
+gemma3-4b      span   -4.0                      random                   acc SYN_LIT -1.862 -3.457 -0.266 752           True
+gemma3-4b      span   -4.0                      random                      acc RAND -6.632 -8.713 -4.681 769           True
+gemma3-4b      span   -4.0                      random         chose literal on ORIG  0.260 -1.821  2.341 769          False
+gemma3-4b      span   -4.0                      random both correct ORIG+LIT_CONTEXT  2.262 -2.262  6.787 221          False
+gemma3-4b       NaN    NaN MamayLM-4B - Gemma3-4B (e1)                      acc ORIG  5.592  2.081  9.233 769           True
+gemma3-4b       NaN    NaN MamayLM-4B - Gemma3-4B (e1)                   acc NEUTRAL  7.022  3.641 10.273 769           True
+ qwen3-4b from_span    2.0                        mean                      acc ORIG  3.511  2.081  5.072 769           True
+ qwen3-4b from_span    2.0                        mean                   acc NEUTRAL  3.381  1.821  4.941 769           True
+ qwen3-4b from_span    2.0                        mean               acc LIT_CONTEXT -3.167 -5.430 -0.905 221           True
+ qwen3-4b from_span    2.0                        mean                   acc SYN_LIT -0.931 -1.729 -0.266 752           True
+ qwen3-4b from_span    2.0                        mean                      acc RAND -2.601 -4.031 -1.300 769           True
+ qwen3-4b from_span    2.0                        mean         chose literal on ORIG -3.901 -5.462 -2.471 769           True
+ qwen3-4b from_span    2.0                        mean both correct ORIG+LIT_CONTEXT  0.905 -2.262  4.072 221          False
+ qwen3-4b from_span    2.0                      random                      acc ORIG -0.520 -2.081  1.040 769          False
+ qwen3-4b from_span    2.0                      random                   acc NEUTRAL -0.910 -2.341  0.520 769          False
+ qwen3-4b from_span    2.0                      random               acc LIT_CONTEXT  0.000 -1.357  1.357 221          False
+ qwen3-4b from_span    2.0                      random                   acc SYN_LIT -0.931 -1.862  0.000 752          False
+ qwen3-4b from_span    2.0                      random                      acc RAND  4.681  3.251  6.372 769           True
+ qwen3-4b from_span    2.0                      random         chose literal on ORIG  0.650 -0.910  2.211 769          False
+ qwen3-4b from_span    2.0                      random both correct ORIG+LIT_CONTEXT  1.357 -1.357  4.072 221          False
+
+=== hint_effect: prompt hint minus plain prompt, p.p., paired by idiom, 95% CI (idioms outside the steering dev split); base = plain-prompt level, %
+      model                        metric   base   value      lo      hi   n  ci_excludes_0
+  gemma3-4b                      acc ORIG 39.792   6.762   4.551   8.973 769           True
+  gemma3-4b                   acc NEUTRAL 41.092   5.592   3.641   7.672 769           True
+  gemma3-4b               acc LIT_CONTEXT 84.615  -1.357  -3.620   0.905 221          False
+  gemma3-4b                   acc SYN_LIT 86.170  -0.399  -1.729   1.064 752          False
+  gemma3-4b                      acc RAND 10.793  -5.722  -7.672  -3.901 769           True
+  gemma3-4b         chose literal on ORIG 49.935  -8.843 -11.313  -6.372 769           True
+  gemma3-4b both correct ORIG+LIT_CONTEXT 28.507   9.050   4.525  13.575 221           True
+ gemma3-12b                      acc ORIG 71.521   7.282   5.202   9.363 769           True
+ gemma3-12b                   acc NEUTRAL 73.212   3.901   1.951   5.852 769           True
+ gemma3-12b               acc LIT_CONTEXT 84.163   1.810  -1.357   4.977 221          False
+ gemma3-12b                   acc SYN_LIT 90.824   1.596   0.266   2.926 752           True
+ gemma3-12b                      acc RAND 10.923  -4.681  -6.242  -3.121 769           True
+ gemma3-12b         chose literal on ORIG 21.717  -7.412  -9.363  -5.462 769           True
+ gemma3-12b both correct ORIG+LIT_CONTEXT 60.633   4.977   1.357   9.050 221           True
+ mamaylm-4b                      acc ORIG 45.384   4.681   2.861   6.632 769           True
+ mamaylm-4b                   acc NEUTRAL 48.114   4.421   2.601   6.242 769           True
+ mamaylm-4b               acc LIT_CONTEXT 86.425  -1.357  -4.525   1.357 221          False
+ mamaylm-4b                   acc SYN_LIT 88.564   0.399  -0.931   1.729 752          False
+ mamaylm-4b                      acc RAND  0.260   0.260   0.000   0.650 769          False
+ mamaylm-4b         chose literal on ORIG 47.074  -5.332  -7.282  -3.511 769           True
+ mamaylm-4b both correct ORIG+LIT_CONTEXT 39.367   5.430   0.905   9.955 221           True
+mamaylm-12b                      acc ORIG 70.611  10.403   8.062  12.744 769           True
+mamaylm-12b                   acc NEUTRAL 72.562   8.062   5.982  10.143 769           True
+mamaylm-12b               acc LIT_CONTEXT 86.425  -2.715  -5.882   0.452 221          False
+mamaylm-12b                   acc SYN_LIT 94.415   0.532  -0.532   1.596 752          False
+mamaylm-12b                      acc RAND  6.762  -3.511  -4.941  -2.081 769           True
+mamaylm-12b         chose literal on ORIG 24.967 -11.313 -13.654  -9.103 769           True
+mamaylm-12b both correct ORIG+LIT_CONTEXT 61.991   8.597   3.167  14.027 221           True
+   qwen3-4b                      acc ORIG 48.895   3.901   1.821   5.982 769           True
+   qwen3-4b                   acc NEUTRAL 47.464   4.421   2.081   6.762 769           True
+   qwen3-4b               acc LIT_CONTEXT 81.900   1.810  -0.452   4.525 221          False
+   qwen3-4b                   acc SYN_LIT 89.229  -0.931  -2.394   0.532 752          False
+   qwen3-4b                      acc RAND 11.704  -8.583 -10.663  -6.632 769           True
+   qwen3-4b         chose literal on ORIG 40.312  -5.332  -7.412  -3.251 769           True
+   qwen3-4b both correct ORIG+LIT_CONTEXT 39.367   4.977   0.905   9.050 221           True
+  qwen3-14b                      acc ORIG 68.921   6.502   4.421   8.583 769           True
+  qwen3-14b                   acc NEUTRAL 65.020   7.542   5.332   9.883 769           True
+  qwen3-14b               acc LIT_CONTEXT 90.498   1.810  -1.357   4.977 221          False
+  qwen3-14b                   acc SYN_LIT 93.883  -0.798  -1.995   0.399 752          False
+  qwen3-14b                      acc RAND 28.479 -14.304 -16.905 -11.834 769           True
+  qwen3-14b         chose literal on ORIG 24.057  -7.282  -9.363  -5.202 769           True
+  qwen3-14b both correct ORIG+LIT_CONTEXT 64.253   8.597   4.072  13.575 221           True
+  qwen3-32b                      acc ORIG 83.875   2.471   0.780   4.291 769           True
+  qwen3-32b                   acc NEUTRAL 78.414   3.511   1.557   5.462 769           True
+  qwen3-32b               acc LIT_CONTEXT 86.425   0.452  -2.715   3.620 221          False
+  qwen3-32b                   acc SYN_LIT 91.622   0.798  -0.665   2.261 752          False
+  qwen3-32b                      acc RAND 18.856  -7.282  -9.623  -4.811 769           True
+  qwen3-32b         chose literal on ORIG  9.493  -3.381  -4.941  -1.821 769           True
+  qwen3-32b both correct ORIG+LIT_CONTEXT 72.851   4.072   0.000   8.597 221          False
+
 === e2_partial_vs_syn: surprisal difference (nats), paired by idiom; > 0 = PARTIAL more surprising
        model             measure                  contrast  value     lo    hi   n  ci_excludes_0
    gemma3-4b post_surprisal_mean         PARTIAL - SYN_LIT  0.287  0.162 0.414 724           True

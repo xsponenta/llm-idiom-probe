@@ -3,12 +3,15 @@
     python experiments/behavioral.py --models qwen3-1.7b gemma3-12b --batch 16
     python experiments/behavioral.py --models qwen3-0.6b --limit-items 20      # quick test
     python experiments/behavioral.py --models qwen3-4b --set ctrl              # control set -> e1_ctrl.jsonl
+    python experiments/behavioral.py --models qwen3-4b --set hint              # prompt hint -> e1_hint.jsonl
 
 T1: which option (letters A-F, only those present) the [[marked]] part means here.  T2: "так" vs "ні".
 The answer turn is pre-filled with "Відповідь:"; plain and bold ("**C**") answers are both counted (see PREFIX).
 Output: data/results/gpu/<model>/e1.jsonl, one line per question (resumes: answered qids are skipped).
 --set ctrl: the T1 control questions of questions_ctrl.py (NEUTRAL_RAND, all option shifts, options without the
 sentence) -> e1_ctrl.jsonl, with the extra fields kinds, shift and mode.
+--set hint: the same T1 questions of ORIG/NEUTRAL/LIT_CONTEXT/SYN_LIT/RAND with a neutral hint in the prompt
+(T1_HINT_PROMPT) -> e1_hint.jsonl (qid = v1 qid + "|hint").
 Fields: pred (argmax over allowed answers), probs (renormalised over allowed answers), mass (probability the
 model puts on any allowed answer at all = format compliance), gold, chosen_kind (T1: what the chosen option is).
 """
@@ -29,6 +32,19 @@ T1_PROMPT = """Прочитай речення і визнач, що означ�
 {options}
 
 Відповідай лише однією літерою варіанта."""
+
+# Prompt-hint baseline (--set hint, mode "hint"): T1_PROMPT + one neutral sentence that the expression may be used
+# either way. The simplest intervention, to set beside steering and the Ukrainian adaptation.
+T1_HINT_PROMPT = """Прочитай речення і визнач, що означає частина, позначена [[ ]], саме в цьому реченні. Зверни увагу: \
+такий вираз може вживатися і в переносному (образному), і в прямому, буквальному значенні. Вирішуй за змістом речення.
+
+Речення: {sentence}
+
+Варіанти:
+{options}
+
+Відповідай лише однією літерою варіанта."""
+HINT_CONDS = ["ORIG", "NEUTRAL", "LIT_CONTEXT", "SYN_LIT", "RAND"]
 
 # Control (questions_ctrl.py, mode "options_only"): the same options, the sentence hidden.
 T1_OPTIONS_PROMPT = """Нижче наведено варіанти значення виразу з речення, але саме речення приховане. Обери варіант, \
@@ -62,6 +78,8 @@ def render(tok, q: dict) -> str:
         opts = "\n".join(f"{k}) {v}" for k, v in q["options"].items())
         if q.get("mode") == "options_only":
             return chat_prompt(tok, T1_OPTIONS_PROMPT.format(options=opts)) + PREFIX
+        if q.get("mode") == "hint":
+            return chat_prompt(tok, T1_HINT_PROMPT.format(sentence=q["sentence"], options=opts)) + PREFIX
         return chat_prompt(tok, T1_PROMPT.format(sentence=q["sentence"], options=opts)) + PREFIX
     return chat_prompt(tok, T2_PROMPT.format(A=q["A"], B=q["B"])) + PREFIX
 
@@ -180,13 +198,18 @@ if __name__ == "__main__":
     ap.add_argument("--batch", type=int, default=16)
     ap.add_argument("--limit-items", type=int, help="only N random sentences (quick test)")
     ap.add_argument("--shard", help="I/N: only the I-th of N parts of the sentences (0-based), own output file")
-    ap.add_argument("--set", default="main", choices=["main", "ctrl"],
-                    help="main: the v1 T1+T2 questions -> e1.jsonl; ctrl: questions_ctrl.py -> e1_ctrl.jsonl")
+    ap.add_argument("--set", default="main", choices=["main", "ctrl", "hint"],
+                    help="main: the v1 T1+T2 questions -> e1.jsonl; ctrl: questions_ctrl.py -> e1_ctrl.jsonl; "
+                         "hint: v1 T1 questions of HINT_CONDS with T1_HINT_PROMPT -> e1_hint.jsonl")
     a = ap.parse_args()
     full = load_full()
     if a.set == "ctrl":
         from questions_ctrl import build
         qs, fname = build(full), "e1_ctrl.jsonl"
+    elif a.set == "hint":                               # the v1 T1 questions (same options and order) + the hint
+        qs = [dict(q, qid=q["qid"] + "|hint", mode="hint", shift=0) for q in questions(full)
+              if q["task"] == "T1" and q["condition"] in HINT_CONDS]
+        fname = "e1_hint.jsonl"
     else:
         qs, fname = questions(full), "e1.jsonl"
     if a.limit_items:

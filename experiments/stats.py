@@ -518,6 +518,39 @@ def steer_effect(test: pd.DataFrame, t1: pd.DataFrame) -> None:
         save(df, "steer_effect", "chosen alpha minus alpha = 0, p.p., paired by idiom, 95% CI (test idioms)")
 
 
+def hint_effect(t1: pd.DataFrame) -> None:
+    """Prompt hint (behavioral.py --set hint) minus the plain prompt (e1.jsonl), same questions, paired by idiom, on the
+    idioms outside the steering dev split (as steer_effect), so the two interventions can be set side by side."""
+    split = OUT.parent / "steer" / "split.json"
+    dev = set(json.loads(split.read_text())["dev"]) if split.exists() else set()
+    rows = []
+    for d in models():
+        f = d / "e1_hint.jsonl"
+        if not f.exists():
+            continue
+        h = pd.read_json(f, lines=True)
+        h["qid"] = h.qid.str.removesuffix("|hint")
+        h["correct"] = h.correct.astype(float)
+        b = t1[(t1.model == d.name) & t1.qid.isin(set(h.qid))]
+        h, b = (x[~x.idiom_id.isin(dev)] for x in (h, b))
+        k = dict(model=d.name)
+        for cond in ["ORIG", "NEUTRAL", "LIT_CONTEXT", "SYN_LIT", "RAND"]:
+            a = h[h.condition == cond].groupby("idiom_id").correct.mean()
+            c = b[b.condition == cond].groupby("idiom_id").correct.mean()
+            rows.append(row(boot_mean((a - c).dropna()), **k, metric=f"acc {cond}", base=c.mean() * 100))
+        lit = lambda x: (x.chosen_kind == "literal").astype(float).groupby(x.idiom_id).mean()  # noqa: E731
+        o_h, o_b = (x[x.condition == "ORIG"] for x in (h, b))
+        rows.append(row(boot_mean((lit(o_h) - lit(o_b)).dropna()), **k, metric="chose literal on ORIG",
+                        base=lit(o_b).mean() * 100))
+        rows.append(row(boot_mean((both_correct(h) - both_correct(b)).dropna()), **k,
+                        metric="both correct ORIG+LIT_CONTEXT", base=both_correct(b).mean() * 100))
+    if rows:
+        df = pct(pd.DataFrame(rows))
+        df["ci_excludes_0"] = ((df.lo > 0) | (df.hi < 0)) if len(df) else []
+        save(df, "hint_effect", "prompt hint minus plain prompt, p.p., paired by idiom, 95% CI (idioms outside the "
+                                "steering dev split); base = plain-prompt level, %")
+
+
 if __name__ == "__main__":
     t1 = load_t1()
     for f in (e1_acc, e1_pairs, e1_rand_reading, e1_position, e1_orig_lit_pair, e1_orig_errors, e1_partial,
@@ -533,6 +566,7 @@ if __name__ == "__main__":
     if test is not None:
         steer_curve(test)
         steer_effect(test, t1)
+    hint_effect(t1)
     e2_e3()
     (OUT / "stats.txt").write_text("\n".join(TEXT), encoding="utf-8")
     print(f"\n-> {OUT}")

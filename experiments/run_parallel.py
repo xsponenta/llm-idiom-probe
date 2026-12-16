@@ -207,6 +207,7 @@ def main() -> None:
 
     LOGS.mkdir(parents=True, exist_ok=True)
     env0 = dict(os.environ, TOKENIZERS_PARALLELISM="false")
+    env0.setdefault("USE_HUB_KERNELS", "NO")       # images with `kernels` installed would fetch GPU kernels (offline)
     if os.path.exists("/etc/ssl/certs/ca-certificates.crt"):
         env0.setdefault("SSL_CERT_FILE", "/etc/ssl/certs/ca-certificates.crt")
     free_gpus = [i for i, _ in found]
