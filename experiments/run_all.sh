@@ -12,6 +12,8 @@
 # If experiments/hf_manifest.json exists, every model is downloaded at its pinned revision and each file is
 # checked against the manifest's checksums before the model runs (offline). A model that fails is skipped.
 # CLEANUP=1 (default) deletes each model from the HF cache afterwards, so the disk / RAM does not fill up.
+# STAGES picks what runs per model (default "e1 probe"): e1 = behavioral.py (e1.jsonl), probe = lm_probe.py
+# (E2-E4), ctrl = behavioral.py --set ctrl (e1_ctrl.jsonl, the E1 control questions; see run_ctrl.sh).
 set -u
 cd "$(dirname "$0")/.."
 if [ -n "${GPU:-}" ]; then export CUDA_VISIBLE_DEVICES=$GPU; fi
@@ -21,6 +23,8 @@ MODELS=${MODELS:-"qwen3-0.6b qwen3-1.7b qwen3-4b qwen3-8b qwen3-14b gemma3-4b ma
 E1_BATCH=${E1_BATCH:-16}
 ITEMS_PER_BATCH=${ITEMS_PER_BATCH:-4}
 CLEANUP=${CLEANUP:-1}
+STAGES=${STAGES:-"e1 probe"}
+has() { case " $STAGES " in *" $1 "*) return 0;; esac; return 1; }
 PY=${PY:-python}
 mkdir -p data/results/gpu/logs
 
@@ -59,10 +63,18 @@ for m in $MODELS; do
     export HF_HUB_OFFLINE=1          # from here on nothing unverified can be fetched
   fi
   # one model failing (OOM, load error) must not stop the night
-  $PY experiments/behavioral.py --models "$m" --batch "$E1_BATCH" >> "$log" 2>&1 \
-    || echo "!!! E1 failed for $m (see $log)" | tee -a "$log"
-  $PY experiments/lm_probe.py --models "$m" --items-per-batch "$ITEMS_PER_BATCH" >> "$log" 2>&1 \
-    || echo "!!! E2-E4 failed for $m (see $log)" | tee -a "$log"
+  if has e1; then
+    $PY experiments/behavioral.py --models "$m" --batch "$E1_BATCH" >> "$log" 2>&1 \
+      || echo "!!! E1 failed for $m (see $log)" | tee -a "$log"
+  fi
+  if has ctrl; then
+    $PY experiments/behavioral.py --models "$m" --set ctrl --batch "$E1_BATCH" >> "$log" 2>&1 \
+      || echo "!!! E1 ctrl failed for $m (see $log)" | tee -a "$log"
+  fi
+  if has probe; then
+    $PY experiments/lm_probe.py --models "$m" --items-per-batch "$ITEMS_PER_BATCH" >> "$log" 2>&1 \
+      || echo "!!! E2-E4 failed for $m (see $log)" | tee -a "$log"
+  fi
   unset HF_HUB_OFFLINE
   # SAVE_ACTS=1 makes lm_probe.py keep all activations; UPLOAD_ACTS=1 moves them to the HF dataset
   # (verified by sha256, local copy deleted only then) so the disk does not fill up

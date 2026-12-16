@@ -1,0 +1,600 @@
+
+=== e1_acc: T1 accuracy, %, 95% CI over idioms
+       model       condition  value     lo     hi   n
+   gemma3-4b       ANT_IDIOM 49.857 44.699 55.301 349
+  gemma3-12b       ANT_IDIOM 70.487 65.616 75.358 349
+    lapa-12b       ANT_IDIOM 72.779 68.195 77.364 349
+ llama3.1-8b       ANT_IDIOM 48.138 42.980 53.295 349
+  mamaylm-4b       ANT_IDIOM 57.593 52.436 62.751 349
+ mamaylm-12b       ANT_IDIOM 75.645 71.060 79.943 349
+mistral-nemo       ANT_IDIOM 40.688 35.530 45.845 349
+  qwen3-0.6b       ANT_IDIOM  5.444  3.152  8.023 349
+  qwen3-1.7b       ANT_IDIOM 32.665 27.794 37.536 349
+    qwen3-4b       ANT_IDIOM 45.845 40.688 51.289 349
+    qwen3-8b       ANT_IDIOM 53.582 48.424 58.739 349
+   qwen3-14b       ANT_IDIOM 57.307 52.149 62.464 349
+   qwen3-32b       ANT_IDIOM 61.891 56.734 67.049 349
+   gemma3-4b         ANT_LIT 72.681 69.504 75.731 787
+  gemma3-12b         ANT_LIT 76.620 73.571 79.543 787
+    lapa-12b         ANT_LIT 81.067 78.272 83.736 787
+ llama3.1-8b         ANT_LIT 71.919 68.742 74.968 787
+  mamaylm-4b         ANT_LIT 76.493 73.443 79.416 787
+ mamaylm-12b         ANT_LIT 81.321 78.526 83.990 787
+mistral-nemo         ANT_LIT 65.820 62.516 69.123 787
+  qwen3-0.6b         ANT_LIT 34.435 31.131 37.741 787
+  qwen3-1.7b         ANT_LIT 63.914 60.483 67.217 787
+    qwen3-4b         ANT_LIT 70.394 67.217 73.571 787
+    qwen3-8b         ANT_LIT 74.206 71.029 77.128 787
+   qwen3-14b         ANT_LIT 72.554 69.504 75.604 787
+   qwen3-32b         ANT_LIT 67.090 63.787 70.270 787
+   gemma3-4b     LIT_CONTEXT 83.333 78.623 87.319 276
+  gemma3-12b     LIT_CONTEXT 82.609 78.252 86.957 276
+    lapa-12b     LIT_CONTEXT 85.870 81.522 89.855 276
+ llama3.1-8b     LIT_CONTEXT 81.159 76.449 85.507 276
+  mamaylm-4b     LIT_CONTEXT 85.870 81.522 89.855 276
+ mamaylm-12b     LIT_CONTEXT 85.145 80.797 89.130 276
+mistral-nemo     LIT_CONTEXT 84.783 80.435 89.130 276
+  qwen3-0.6b     LIT_CONTEXT 28.261 23.188 33.696 276
+  qwen3-1.7b     LIT_CONTEXT 83.333 78.986 87.681 276
+    qwen3-4b     LIT_CONTEXT 81.522 77.174 85.870 276
+    qwen3-8b     LIT_CONTEXT 83.696 79.348 88.043 276
+   qwen3-14b     LIT_CONTEXT 90.217 86.594 93.478 276
+   qwen3-32b     LIT_CONTEXT 85.507 81.159 89.493 276
+   gemma3-4b         NEUTRAL 40.777 37.379 44.175 824
+  gemma3-12b         NEUTRAL 72.209 69.053 75.243 824
+    lapa-12b         NEUTRAL 67.597 64.320 70.752 824
+ llama3.1-8b         NEUTRAL 39.684 36.286 43.083 824
+  mamaylm-4b         NEUTRAL 47.694 44.296 51.092 824
+ mamaylm-12b         NEUTRAL 71.602 68.447 74.636 824
+mistral-nemo         NEUTRAL 34.830 31.553 38.107 824
+  qwen3-0.6b         NEUTRAL  4.369  3.034  5.825 824
+  qwen3-1.7b         NEUTRAL 19.175 16.505 21.845 824
+    qwen3-4b         NEUTRAL 47.209 43.811 50.607 824
+    qwen3-8b         NEUTRAL 48.665 45.267 52.063 824
+   qwen3-14b         NEUTRAL 64.320 60.922 67.597 824
+   qwen3-32b         NEUTRAL 77.670 74.636 80.583 824
+   gemma3-4b NEUTRAL_ANT_LIT 80.146 77.345 82.826 821
+  gemma3-12b NEUTRAL_ANT_LIT 82.582 79.903 85.140 821
+    lapa-12b NEUTRAL_ANT_LIT 85.140 82.704 87.576 821
+ llama3.1-8b NEUTRAL_ANT_LIT 76.736 73.812 79.537 821
+  mamaylm-4b NEUTRAL_ANT_LIT 81.608 78.928 84.166 821
+ mamaylm-12b NEUTRAL_ANT_LIT 87.454 85.140 89.647 821
+mistral-nemo NEUTRAL_ANT_LIT 66.139 62.850 69.184 821
+  qwen3-0.6b NEUTRAL_ANT_LIT 28.745 25.700 31.790 821
+  qwen3-1.7b NEUTRAL_ANT_LIT 63.946 60.536 67.116 821
+    qwen3-4b NEUTRAL_ANT_LIT 73.325 70.280 76.248 821
+    qwen3-8b NEUTRAL_ANT_LIT 80.755 77.954 83.313 821
+   qwen3-14b NEUTRAL_ANT_LIT 82.095 79.415 84.653 821
+   qwen3-32b NEUTRAL_ANT_LIT 80.633 77.832 83.313 821
+   gemma3-4b NEUTRAL_SYN_LIT 85.645 83.212 88.078 822
+  gemma3-12b NEUTRAL_SYN_LIT 88.200 86.010 90.389 822
+    lapa-12b NEUTRAL_SYN_LIT 88.321 86.131 90.511 822
+ llama3.1-8b NEUTRAL_SYN_LIT 80.049 77.372 82.725 822
+  mamaylm-4b NEUTRAL_SYN_LIT 90.024 87.956 91.971 822
+ mamaylm-12b NEUTRAL_SYN_LIT 91.849 89.903 93.674 822
+mistral-nemo NEUTRAL_SYN_LIT 79.684 76.886 82.360 822
+  qwen3-0.6b NEUTRAL_SYN_LIT 39.051 35.766 42.336 822
+  qwen3-1.7b NEUTRAL_SYN_LIT 72.141 69.100 75.304 822
+    qwen3-4b NEUTRAL_SYN_LIT 86.983 84.672 89.173 822
+    qwen3-8b NEUTRAL_SYN_LIT 91.363 89.416 93.187 822
+   qwen3-14b NEUTRAL_SYN_LIT 91.241 89.294 93.187 822
+   qwen3-32b NEUTRAL_SYN_LIT 90.389 88.321 92.336 822
+   gemma3-4b            ORIG 39.684 36.408 43.083 824
+  gemma3-12b            ORIG 71.359 68.204 74.393 824
+    lapa-12b            ORIG 65.655 62.379 68.811 824
+ llama3.1-8b            ORIG 43.083 39.684 46.481 824
+  mamaylm-4b            ORIG 45.510 42.112 48.908 824
+ mamaylm-12b            ORIG 70.267 67.233 73.301 824
+mistral-nemo            ORIG 39.927 36.529 43.204 824
+  qwen3-0.6b            ORIG  4.733  3.398  6.311 824
+  qwen3-1.7b            ORIG 22.694 19.782 25.485 824
+    qwen3-4b            ORIG 48.665 45.267 52.063 824
+    qwen3-8b            ORIG 52.913 49.515 56.311 824
+   qwen3-14b            ORIG 68.568 65.413 71.723 824
+   qwen3-32b            ORIG 83.617 81.068 86.044 824
+   gemma3-4b            RAND 11.044  8.981 13.228 824
+  gemma3-12b            RAND 11.286  9.102 13.471 824
+    lapa-12b            RAND  7.767  5.947  9.709 824
+ llama3.1-8b            RAND 23.544 20.631 26.456 824
+  mamaylm-4b            RAND  0.243  0.000  0.607 824
+ mamaylm-12b            RAND  6.675  4.976  8.374 824
+mistral-nemo            RAND 63.107 59.830 66.383 824
+  qwen3-0.6b            RAND 93.811 92.112 95.388 824
+  qwen3-1.7b            RAND 47.937 44.539 51.335 824
+    qwen3-4b            RAND 11.772  9.587 14.078 824
+    qwen3-8b            RAND 15.534 13.107 17.961 824
+   qwen3-14b            RAND 28.519 25.485 31.675 824
+   qwen3-32b            RAND 18.325 15.655 20.995 824
+   gemma3-4b       SYN_IDIOM 63.065 59.355 66.774 620
+  gemma3-12b       SYN_IDIOM 84.677 81.774 87.419 620
+    lapa-12b       SYN_IDIOM 82.581 79.516 85.484 620
+ llama3.1-8b       SYN_IDIOM 60.968 57.097 64.839 620
+  mamaylm-4b       SYN_IDIOM 72.419 68.871 75.968 620
+ mamaylm-12b       SYN_IDIOM 85.645 82.903 88.387 620
+mistral-nemo       SYN_IDIOM 59.194 55.323 63.065 620
+  qwen3-0.6b       SYN_IDIOM  5.323  3.548  7.258 620
+  qwen3-1.7b       SYN_IDIOM 43.548 39.677 47.419 620
+    qwen3-4b       SYN_IDIOM 69.194 65.645 72.742 620
+    qwen3-8b       SYN_IDIOM 75.323 71.935 78.710 620
+   qwen3-14b       SYN_IDIOM 82.258 79.194 85.323 620
+   qwen3-32b       SYN_IDIOM 87.419 84.677 90.000 620
+   gemma3-4b         SYN_LIT 86.493 84.139 88.848 807
+  gemma3-12b         SYN_LIT 91.078 88.971 93.061 807
+    lapa-12b         SYN_LIT 90.211 88.104 92.193 807
+ llama3.1-8b         SYN_LIT 80.545 77.819 83.271 807
+  mamaylm-4b         SYN_LIT 88.476 86.245 90.706 807
+ mamaylm-12b         SYN_LIT 94.300 92.689 95.787 807
+mistral-nemo         SYN_LIT 76.332 73.358 79.306 807
+  qwen3-0.6b         SYN_LIT 35.936 32.714 39.281 807
+  qwen3-1.7b         SYN_LIT 74.969 71.995 77.943 807
+    qwen3-4b         SYN_LIT 88.848 86.617 91.078 807
+    qwen3-8b         SYN_LIT 92.689 90.830 94.424 807
+   qwen3-14b         SYN_LIT 93.928 92.193 95.539 807
+   qwen3-32b         SYN_LIT 91.698 89.839 93.556 807
+   gemma3-4b SYN_LIT_MATCHED 84.390 81.951 86.829 820
+  gemma3-12b SYN_LIT_MATCHED 91.463 89.390 93.293 820
+    lapa-12b SYN_LIT_MATCHED 90.366 88.293 92.317 820
+ llama3.1-8b SYN_LIT_MATCHED 81.098 78.415 83.659 820
+  mamaylm-4b SYN_LIT_MATCHED 87.317 85.122 89.634 820
+ mamaylm-12b SYN_LIT_MATCHED 92.927 91.098 94.634 820
+mistral-nemo SYN_LIT_MATCHED 78.902 76.098 81.707 820
+  qwen3-0.6b SYN_LIT_MATCHED 29.756 26.707 32.927 820
+  qwen3-1.7b SYN_LIT_MATCHED 73.293 70.244 76.341 820
+    qwen3-4b SYN_LIT_MATCHED 87.317 85.000 89.512 820
+    qwen3-8b SYN_LIT_MATCHED 90.854 88.902 92.805 820
+   qwen3-14b SYN_LIT_MATCHED 92.317 90.366 94.146 820
+   qwen3-32b SYN_LIT_MATCHED 92.683 90.854 94.390 820
+
+=== e1_pairs: paired accuracy difference, p.p., 95% CI over idioms
+                    pair   condition  value     lo     hi   n  ci_excludes_0
+  mamaylm-4b - gemma3-4b        ORIG  5.825  2.427  9.345 824           True
+mamaylm-12b - gemma3-12b        ORIG -1.092 -4.005  1.820 824          False
+   lapa-12b - gemma3-12b        ORIG -5.704 -8.738 -2.670 824           True
+  lapa-12b - mamaylm-12b        ORIG -4.612 -7.524 -1.699 824           True
+ qwen3-1.7b - qwen3-0.6b        ORIG 17.961 15.049 20.752 824           True
+   qwen3-4b - qwen3-1.7b        ORIG 25.971 22.451 29.612 824           True
+     qwen3-8b - qwen3-4b        ORIG  4.248  0.971  7.646 824           True
+    qwen3-14b - qwen3-8b        ORIG 15.655 12.257 19.053 824           True
+   qwen3-32b - qwen3-14b        ORIG 15.049 12.133 18.083 824           True
+  mamaylm-4b - gemma3-4b     NEUTRAL  6.917  3.762 10.073 824           True
+mamaylm-12b - gemma3-12b     NEUTRAL -0.607 -3.277  2.063 824          False
+   lapa-12b - gemma3-12b     NEUTRAL -4.612 -7.767 -1.335 824           True
+  lapa-12b - mamaylm-12b     NEUTRAL -4.005 -6.917 -1.214 824           True
+ qwen3-1.7b - qwen3-0.6b     NEUTRAL 14.806 12.015 17.597 824           True
+   qwen3-4b - qwen3-1.7b     NEUTRAL 28.034 24.272 31.796 824           True
+     qwen3-8b - qwen3-4b     NEUTRAL  1.456 -1.942  4.854 824          False
+    qwen3-14b - qwen3-8b     NEUTRAL 15.655 12.136 19.053 824           True
+   qwen3-32b - qwen3-14b     NEUTRAL 13.350 10.194 16.505 824           True
+  mamaylm-4b - gemma3-4b   SYN_IDIOM  9.355  5.323 13.226 620           True
+mamaylm-12b - gemma3-12b   SYN_IDIOM  0.968 -1.613  3.548 620          False
+   lapa-12b - gemma3-12b   SYN_IDIOM -2.097 -4.839  0.649 620          False
+  lapa-12b - mamaylm-12b   SYN_IDIOM -3.065 -5.806 -0.323 620           True
+ qwen3-1.7b - qwen3-0.6b   SYN_IDIOM 38.226 34.194 42.097 620           True
+   qwen3-4b - qwen3-1.7b   SYN_IDIOM 25.645 21.452 30.000 620           True
+     qwen3-8b - qwen3-4b   SYN_IDIOM  6.129  2.581  9.677 620           True
+    qwen3-14b - qwen3-8b   SYN_IDIOM  6.935  3.387 10.645 620           True
+   qwen3-32b - qwen3-14b   SYN_IDIOM  5.161  1.935  8.226 620           True
+  mamaylm-4b - gemma3-4b LIT_CONTEXT  2.536 -1.449  6.522 276          False
+mamaylm-12b - gemma3-12b LIT_CONTEXT  2.536 -0.725  5.797 276          False
+   lapa-12b - gemma3-12b LIT_CONTEXT  3.261 -0.362  7.246 276          False
+  lapa-12b - mamaylm-12b LIT_CONTEXT  0.725 -2.899  4.710 276          False
+ qwen3-1.7b - qwen3-0.6b LIT_CONTEXT 55.072 48.551 61.594 276           True
+   qwen3-4b - qwen3-1.7b LIT_CONTEXT -1.812 -6.884  3.270 276          False
+     qwen3-8b - qwen3-4b LIT_CONTEXT  2.174 -2.174  6.522 276          False
+    qwen3-14b - qwen3-8b LIT_CONTEXT  6.522  2.536 10.870 276           True
+   qwen3-32b - qwen3-14b LIT_CONTEXT -4.710 -7.971 -1.449 276           True
+  mamaylm-4b - gemma3-4b     SYN_LIT  1.983 -0.372  4.337 807          False
+mamaylm-12b - gemma3-12b     SYN_LIT  3.222  1.487  4.957 807           True
+   lapa-12b - gemma3-12b     SYN_LIT -0.867 -2.974  1.239 807          False
+  lapa-12b - mamaylm-12b     SYN_LIT -4.089 -6.072 -2.107 807           True
+ qwen3-1.7b - qwen3-0.6b     SYN_LIT 39.033 35.316 42.751 807           True
+   qwen3-4b - qwen3-1.7b     SYN_LIT 13.879 10.905 16.853 807           True
+     qwen3-8b - qwen3-4b     SYN_LIT  3.841  1.735  6.072 807           True
+    qwen3-14b - qwen3-8b     SYN_LIT  1.239 -0.867  3.346 807          False
+   qwen3-32b - qwen3-14b     SYN_LIT -2.230 -4.337 -0.248 807           True
+
+=== e1_rand_reading: RAND (gold = none): share of answers by option kind, %; 'same' = idiom meaning
+       model  same_value  same_lo  same_hi  none_value  none_lo  none_hi  literal_value  literal_lo  literal_hi
+   gemma3-4b      43.325   39.927   46.602      11.044    8.859   13.228         10.073       8.010      12.136
+  gemma3-12b      57.403   54.005   60.680      11.286    9.223   13.592          9.709       7.767      11.772
+    lapa-12b      54.976   51.578   58.374       7.767    6.068    9.709          9.102       7.160      11.044
+ llama3.1-8b      39.320   36.044   42.718      23.544   20.631   26.456         13.714      11.408      16.019
+  mamaylm-4b      53.398   50.000   56.796       0.243    0.000    0.607          9.709       7.767      11.772
+ mamaylm-12b      58.374   54.976   61.650       6.675    4.976    8.495         10.316       8.252      12.379
+mistral-nemo      24.515   21.602   27.549      63.107   59.709   66.505          4.369       3.034       5.825
+  qwen3-0.6b       2.427    1.456    3.519      93.811   92.112   95.388          0.728       0.243       1.335
+  qwen3-1.7b      26.214   23.180   29.126      47.937   44.660   51.335          5.097       3.641       6.675
+    qwen3-4b      51.456   48.058   54.854      11.772    9.587   13.956          9.830       7.767      11.893
+    qwen3-8b      55.461   52.063   58.859      15.534   13.107   18.083          8.010       6.189       9.833
+   qwen3-14b      49.393   45.995   52.794      28.519   25.485   31.553          5.825       4.248       7.524
+   qwen3-32b      56.675   53.277   60.073      18.325   15.655   20.995          7.888       6.068       9.709
+
+=== e1_position_ci: accuracy by gold position, %, 95% CI
+       model                scope gold  value     lo     hi   n
+  gemma3-12b                 ORIG    A 67.296 59.748 74.214 159
+  gemma3-12b                 ORIG    B 72.159 65.341 78.409 176
+  gemma3-12b                 ORIG    C 73.248 66.242 80.255 157
+  gemma3-12b                 ORIG    D 76.437 70.115 82.759 174
+  gemma3-12b                 ORIG    E 67.089 59.494 74.051 158
+   gemma3-4b                 ORIG    A 53.459 45.912 61.006 159
+   gemma3-4b                 ORIG    B 48.295 40.909 55.682 176
+   gemma3-4b                 ORIG    C 41.401 33.758 49.045 157
+   gemma3-4b                 ORIG    D 32.184 25.287 39.080 174
+   gemma3-4b                 ORIG    E 22.785 16.456 29.747 158
+    lapa-12b                 ORIG    A 41.509 33.962 49.686 159
+    lapa-12b                 ORIG    B 75.568 69.318 81.818 176
+    lapa-12b                 ORIG    C 68.790 61.146 75.796 157
+    lapa-12b                 ORIG    D 77.011 70.690 83.333 174
+    lapa-12b                 ORIG    E 63.291 55.696 70.886 158
+ llama3.1-8b                 ORIG    A 30.818 23.899 38.365 159
+ llama3.1-8b                 ORIG    B 42.614 35.227 50.000 176
+ llama3.1-8b                 ORIG    C 44.586 36.943 52.229 157
+ llama3.1-8b                 ORIG    D 54.023 46.552 61.494 174
+ llama3.1-8b                 ORIG    E 42.405 34.810 50.000 158
+ mamaylm-12b                 ORIG    A 76.101 69.811 82.390 159
+ mamaylm-12b                 ORIG    B 75.568 68.750 81.818 176
+ mamaylm-12b                 ORIG    C 69.427 61.783 76.433 157
+ mamaylm-12b                 ORIG    D 71.264 64.368 78.161 174
+ mamaylm-12b                 ORIG    E 58.228 50.633 65.823 158
+  mamaylm-4b                 ORIG    A 52.201 44.654 59.748 159
+  mamaylm-4b                 ORIG    B 52.841 45.455 60.227 176
+  mamaylm-4b                 ORIG    C 44.586 36.943 52.229 157
+  mamaylm-4b                 ORIG    D 41.379 34.483 48.276 174
+  mamaylm-4b                 ORIG    E 36.076 28.481 43.671 158
+mistral-nemo                 ORIG    A 30.818 23.899 38.365 159
+mistral-nemo                 ORIG    B 47.727 40.341 55.114 176
+mistral-nemo                 ORIG    C 35.032 28.025 42.675 157
+mistral-nemo                 ORIG    D 46.552 39.080 54.023 174
+mistral-nemo                 ORIG    E 37.975 30.380 45.570 158
+  qwen3-0.6b                 ORIG    A  0.629  0.000  1.887 159
+  qwen3-0.6b                 ORIG    B  0.568  0.000  1.705 176
+  qwen3-0.6b                 ORIG    C  3.185  0.637  6.369 157
+  qwen3-0.6b                 ORIG    D 12.069  7.471 17.241 174
+  qwen3-0.6b                 ORIG    E  6.962  3.165 11.392 158
+  qwen3-1.7b                 ORIG    A  8.805  4.403 13.208 159
+  qwen3-1.7b                 ORIG    B 19.886 14.205 26.136 176
+  qwen3-1.7b                 ORIG    C 25.478 19.108 32.484 157
+  qwen3-1.7b                 ORIG    D 31.609 24.713 38.506 174
+  qwen3-1.7b                 ORIG    E 27.215 20.253 34.177 158
+   qwen3-14b                 ORIG    A 71.069 64.151 77.987 159
+   qwen3-14b                 ORIG    B 61.932 54.545 69.318 176
+   qwen3-14b                 ORIG    C 70.701 63.694 77.707 157
+   qwen3-14b                 ORIG    D 70.115 63.218 77.011 174
+   qwen3-14b                 ORIG    E 69.620 62.025 76.582 158
+   qwen3-32b                 ORIG    A 87.421 81.761 92.453 159
+   qwen3-32b                 ORIG    B 82.955 77.273 88.068 176
+   qwen3-32b                 ORIG    C 82.166 76.433 87.898 157
+   qwen3-32b                 ORIG    D 85.632 80.460 90.805 174
+   qwen3-32b                 ORIG    E 79.747 73.418 86.076 158
+    qwen3-4b                 ORIG    A 39.623 32.075 47.170 159
+    qwen3-4b                 ORIG    B 58.523 51.136 65.909 176
+    qwen3-4b                 ORIG    C 47.771 40.127 55.414 157
+    qwen3-4b                 ORIG    D 49.425 41.954 56.897 174
+    qwen3-4b                 ORIG    E 46.835 39.241 54.430 158
+    qwen3-8b                 ORIG    A 43.396 35.849 50.943 159
+    qwen3-8b                 ORIG    B 52.273 44.886 59.659 176
+    qwen3-8b                 ORIG    C 57.962 50.318 65.605 157
+    qwen3-8b                 ORIG    D 61.494 54.598 68.966 174
+    qwen3-8b                 ORIG    E 48.734 41.139 56.329 158
+  gemma3-12b all graded, gold A-E    A 72.671 69.813 75.468 694
+  gemma3-12b all graded, gold A-E    B 84.404 82.246 86.445 699
+  gemma3-12b all graded, gold A-E    C 87.174 85.134 89.087 686
+  gemma3-12b all graded, gold A-E    D 84.168 81.921 86.350 684
+  gemma3-12b all graded, gold A-E    E 79.606 77.194 81.950 711
+   gemma3-4b all graded, gold A-E    A 77.346 74.645 79.870 694
+   gemma3-4b all graded, gold A-E    B 76.703 74.183 79.165 699
+   gemma3-4b all graded, gold A-E    C 72.381 69.738 75.002 686
+   gemma3-4b all graded, gold A-E    D 59.787 56.832 62.742 684
+   gemma3-4b all graded, gold A-E    E 60.173 57.349 62.991 711
+    lapa-12b all graded, gold A-E    A 62.519 59.325 65.610 694
+    lapa-12b all graded, gold A-E    B 88.114 86.202 89.928 699
+    lapa-12b all graded, gold A-E    C 87.255 85.292 89.125 686
+    lapa-12b all graded, gold A-E    D 84.063 81.850 86.231 684
+    lapa-12b all graded, gold A-E    E 83.816 81.655 85.959 711
+ llama3.1-8b all graded, gold A-E    A 53.016 49.779 56.170 694
+ llama3.1-8b all graded, gold A-E    B 69.052 66.273 71.724 699
+ llama3.1-8b all graded, gold A-E    C 73.982 71.438 76.477 686
+ llama3.1-8b all graded, gold A-E    D 69.885 67.065 72.622 684
+ llama3.1-8b all graded, gold A-E    E 67.925 65.234 70.567 711
+ mamaylm-12b all graded, gold A-E    A 82.354 79.902 84.669 694
+ mamaylm-12b all graded, gold A-E    B 86.812 84.902 88.665 699
+ mamaylm-12b all graded, gold A-E    C 87.376 85.423 89.225 686
+ mamaylm-12b all graded, gold A-E    D 83.717 81.468 85.948 684
+ mamaylm-12b all graded, gold A-E    E 81.092 78.682 83.387 711
+  mamaylm-4b all graded, gold A-E    A 73.662 70.850 76.340 694
+  mamaylm-4b all graded, gold A-E    B 82.725 80.420 84.902 699
+  mamaylm-4b all graded, gold A-E    C 78.277 75.875 80.668 686
+  mamaylm-4b all graded, gold A-E    D 68.237 65.331 70.994 684
+  mamaylm-4b all graded, gold A-E    E 66.160 63.331 68.929 711
+mistral-nemo all graded, gold A-E    A 53.552 50.439 56.597 694
+mistral-nemo all graded, gold A-E    B 67.963 65.126 70.697 699
+mistral-nemo all graded, gold A-E    C 63.304 60.420 66.200 686
+mistral-nemo all graded, gold A-E    D 63.641 60.659 66.655 684
+mistral-nemo all graded, gold A-E    E 66.287 63.476 68.999 711
+  qwen3-0.6b all graded, gold A-E    A  3.948  2.853  5.171 694
+  qwen3-0.6b all graded, gold A-E    B 13.390 11.352 15.443 699
+  qwen3-0.6b all graded, gold A-E    C 28.698 25.943 31.540 686
+  qwen3-0.6b all graded, gold A-E    D 36.682 33.838 39.530 684
+  qwen3-0.6b all graded, gold A-E    E 29.716 26.974 32.546 711
+  qwen3-1.7b all graded, gold A-E    A 31.806 28.893 34.700 694
+  qwen3-1.7b all graded, gold A-E    B 53.941 50.943 56.904 699
+  qwen3-1.7b all graded, gold A-E    C 63.273 60.411 66.178 686
+  qwen3-1.7b all graded, gold A-E    D 59.030 56.087 62.012 684
+  qwen3-1.7b all graded, gold A-E    E 65.052 62.330 67.778 711
+   qwen3-14b all graded, gold A-E    A 80.074 77.565 82.536 694
+   qwen3-14b all graded, gold A-E    B 78.414 75.951 80.780 699
+   qwen3-14b all graded, gold A-E    C 84.981 82.867 86.992 686
+   qwen3-14b all graded, gold A-E    D 78.387 75.842 80.952 684
+   qwen3-14b all graded, gold A-E    E 80.902 78.547 83.188 711
+   qwen3-32b all graded, gold A-E    A 83.677 81.390 85.944 694
+   qwen3-32b all graded, gold A-E    B 82.751 80.555 84.904 699
+   qwen3-32b all graded, gold A-E    C 85.318 83.226 87.391 686
+   qwen3-32b all graded, gold A-E    D 83.034 80.773 85.264 684
+   qwen3-32b all graded, gold A-E    E 83.317 81.109 85.450 711
+    qwen3-4b all graded, gold A-E    A 56.150 52.947 59.263 694
+    qwen3-4b all graded, gold A-E    B 78.154 75.717 80.541 699
+    qwen3-4b all graded, gold A-E    C 76.589 74.086 78.992 686
+    qwen3-4b all graded, gold A-E    D 71.418 68.686 74.115 684
+    qwen3-4b all graded, gold A-E    E 72.157 69.470 74.780 711
+    qwen3-8b all graded, gold A-E    A 64.037 61.117 66.996 694
+    qwen3-8b all graded, gold A-E    B 77.030 74.460 79.514 699
+    qwen3-8b all graded, gold A-E    C 83.017 80.748 85.228 686
+    qwen3-8b all graded, gold A-E    D 78.235 75.711 80.724 684
+    qwen3-8b all graded, gold A-E    E 74.226 71.606 76.758 711
+
+=== e1_position: accuracy by gold position, %; spread = max - min over A-E
+               scope        model      A      B      C      D      E  spread_max_min
+                ORIG    gemma3-4b 53.459 48.295 41.401 32.184 22.785          30.674
+                ORIG   gemma3-12b 67.296 72.159 73.248 76.437 67.089           9.348
+                ORIG     lapa-12b 41.509 75.568 68.790 77.011 63.291          35.502
+                ORIG  llama3.1-8b 30.818 42.614 44.586 54.023 42.405          23.205
+                ORIG   mamaylm-4b 52.201 52.841 44.586 41.379 36.076          16.765
+                ORIG  mamaylm-12b 76.101 75.568 69.427 71.264 58.228          17.873
+                ORIG mistral-nemo 30.818 47.727 35.032 46.552 37.975          16.910
+                ORIG   qwen3-0.6b  0.629  0.568  3.185 12.069  6.962          11.501
+                ORIG   qwen3-1.7b  8.805 19.886 25.478 31.609 27.215          22.804
+                ORIG     qwen3-4b 39.623 58.523 47.771 49.425 46.835          18.900
+                ORIG     qwen3-8b 43.396 52.273 57.962 61.494 48.734          18.098
+                ORIG    qwen3-14b 71.069 61.932 70.701 70.115 69.620           9.137
+                ORIG    qwen3-32b 87.421 82.955 82.166 85.632 79.747           7.675
+all graded, gold A-E    gemma3-4b 77.346 76.703 72.381 59.787 60.173          17.559
+all graded, gold A-E   gemma3-12b 72.671 84.404 87.174 84.168 79.606          14.504
+all graded, gold A-E     lapa-12b 62.519 88.114 87.255 84.063 83.816          25.595
+all graded, gold A-E  llama3.1-8b 53.016 69.052 73.982 69.885 67.925          20.966
+all graded, gold A-E   mamaylm-4b 73.662 82.725 78.277 68.237 66.160          16.565
+all graded, gold A-E  mamaylm-12b 82.354 86.812 87.376 83.717 81.092           6.284
+all graded, gold A-E mistral-nemo 53.552 67.963 63.304 63.641 66.287          14.411
+all graded, gold A-E   qwen3-0.6b  3.948 13.390 28.698 36.682 29.716          32.734
+all graded, gold A-E   qwen3-1.7b 31.806 53.941 63.273 59.030 65.052          33.246
+all graded, gold A-E     qwen3-4b 56.150 78.154 76.589 71.418 72.157          22.003
+all graded, gold A-E     qwen3-8b 64.037 77.030 83.017 78.235 74.226          18.981
+all graded, gold A-E    qwen3-14b 80.074 78.414 84.981 78.387 80.902           6.594
+all graded, gold A-E    qwen3-32b 83.677 82.751 85.318 83.034 83.317           2.567
+
+=== e1_position_pred: ORIG: share of predicted letters, %
+       model      A      B      C      D      E      F
+   gemma3-4b 25.000 23.665 21.845 17.597 11.893  0.000
+  gemma3-12b 15.291 21.481 20.752 24.393 18.083  0.000
+    lapa-12b  9.466 24.029 22.087 26.456 17.961  0.000
+ llama3.1-8b 14.078 19.053 19.175 26.942 18.447  2.306
+  mamaylm-4b 19.903 22.937 22.330 19.296 15.534  0.000
+ mamaylm-12b 19.175 22.330 19.660 22.937 15.898  0.000
+mistral-nemo 11.772 22.209 17.718 23.180 17.961  7.160
+  qwen3-0.6b  1.092  3.398 10.316 16.019 11.044 58.131
+  qwen3-1.7b  9.587 16.019 22.694 24.272 19.296  8.131
+    qwen3-4b 13.956 23.422 21.481 23.058 17.840  0.243
+    qwen3-8b 13.471 20.631 22.816 25.485 17.354  0.243
+   qwen3-14b 18.447 17.961 21.117 21.481 20.631  0.364
+   qwen3-32b 20.024 21.117 19.175 21.602 17.718  0.364
+
+=== e1_orig_lit_pair: idioms with ORIG and LIT_CONTEXT: correct in both (with CI) / only one / neither, %
+       model   n   both  both_lo  both_hi  orig_only  lit_only  neither  acc_ORIG  acc_LIT_CONTEXT
+   gemma3-4b 276 27.899   22.826   33.333      9.783    55.435    6.884    37.681           83.333
+  gemma3-12b 276 58.333   52.536   64.130     15.942    24.275    1.449    74.275           82.609
+    lapa-12b 276 54.348   48.551   60.145     11.957    31.522    2.174    66.304           85.870
+ llama3.1-8b 276 30.435   25.000   35.870     12.319    50.725    6.522    42.754           81.159
+  mamaylm-4b 276 38.043   32.246   43.841     10.145    47.826    3.986    48.188           85.870
+ mamaylm-12b 276 59.420   53.623   65.217     13.043    25.725    1.812    72.464           85.145
+mistral-nemo 276 36.957   31.159   42.754      9.420    47.826    5.797    46.377           84.783
+  qwen3-0.6b 276  1.087    0.000    2.536      2.536    27.174   69.203     3.623           28.261
+  qwen3-1.7b 276 17.391   13.043   22.101      6.884    65.942    9.783    24.275           83.333
+    qwen3-4b 276 37.319   31.875   43.116     14.855    44.203    3.623    52.174           81.522
+    qwen3-8b 276 43.478   37.681   49.275     13.406    40.217    2.899    56.884           83.696
+   qwen3-14b 276 61.957   56.159   67.754      9.420    28.261    0.362    71.377           90.217
+   qwen3-32b 276 71.014   65.580   76.449     12.319    14.493    2.174    83.333           85.507
+
+=== e1_orig_lit_pair_diff: 'correct in both' paired difference between models, p.p.
+                    pair  value      lo     hi   n  ci_excludes_0
+  mamaylm-4b - gemma3-4b 10.145   4.348 15.942 276           True
+mamaylm-12b - gemma3-12b  1.087  -3.986  6.159 276          False
+   lapa-12b - gemma3-12b -3.986  -9.783  1.812 276          False
+  lapa-12b - mamaylm-12b -5.072 -10.870  0.725 276          False
+ qwen3-1.7b - qwen3-0.6b 16.304  11.957 21.014 276           True
+   qwen3-4b - qwen3-1.7b 19.928  13.768 26.087 276           True
+     qwen3-8b - qwen3-4b  6.159   0.362 11.957 276           True
+    qwen3-14b - qwen3-8b 18.478  11.957 25.000 276           True
+   qwen3-32b - qwen3-14b  9.058   3.261 14.855 276           True
+
+=== e1_orig_errors: ORIG: share of option kinds among wrong answers, %
+       model  n_wrong    acc  literal  literal_lo  literal_hi   near  opposite  other   none  literal_of_all_answers
+   gemma3-4b      497 39.684   82.294      78.917      85.547  9.859     5.835  2.012  0.000                  49.636
+  gemma3-12b      236 71.359   75.847      70.435      81.197 16.949     5.085  2.119  0.000                  21.723
+    lapa-12b      283 65.655   86.219      82.105      90.110  9.541     4.240  0.000  0.000                  29.612
+ llama3.1-8b      469 43.083   81.237      77.538      84.692  7.889     4.478  2.345  4.051                  46.238
+  mamaylm-4b      449 45.510   86.192      82.863      89.238  7.127     6.013  0.668  0.000                  46.966
+ mamaylm-12b      245 70.267   84.490      79.752      88.889 10.612     4.082  0.816  0.000                  25.121
+mistral-nemo      495 39.927   78.384      74.696      81.928  6.061     2.626  1.010 11.919                  47.087
+  qwen3-0.6b      785  4.733   37.325      33.967      40.736  0.764     0.892  0.000 61.019                  35.558
+  qwen3-1.7b      637 22.694   79.121      75.868      82.215  5.181     4.710  0.471 10.518                  61.165
+    qwen3-4b      423 48.665   79.669      75.735      83.370 12.057     6.147  1.655  0.473                  40.898
+    qwen3-8b      388 52.913   84.278      80.513      87.788 10.309     3.866  1.031  0.515                  39.684
+   qwen3-14b      259 68.568   77.606      72.269      82.576 15.444     5.405  0.386  1.158                  24.393
+   qwen3-32b      135 83.617   60.741      52.586      68.992 22.963    11.111  2.963  2.222                   9.951
+
+=== e1_partial: PARTIAL read as: same (figurative) / literal / other, %, 95% CI
+       model   n   same  same_lo  same_hi  literal  literal_lo  literal_hi  other  other_lo  other_hi
+   gemma3-4b 819 37.851   34.554   41.148   50.305      46.883      53.724 11.844     9.646    14.164
+  gemma3-12b 819 63.248   59.951   66.545   27.839      24.786      30.891  8.913     6.960    10.867
+    lapa-12b 819 57.875   54.457   61.294   35.531      32.234      38.950  6.593     4.884     8.303
+ llama3.1-8b 819 40.171   36.874   43.468   45.788      42.369      49.206 14.042    11.722    16.484
+  mamaylm-4b 819 43.590   40.171   47.009   45.910      42.491      49.328 10.501     8.425    12.698
+ mamaylm-12b 819 62.759   59.585   65.934   30.891      27.717      34.066  6.349     4.762     8.059
+mistral-nemo 819 35.531   32.357   38.828   44.444      41.026      47.863 20.024    17.338    22.711
+  qwen3-0.6b 819  6.105    4.518    7.814   17.705      15.137      20.391 76.190    73.260    79.121
+  qwen3-1.7b 819 28.205   25.153   31.380   47.863      44.567      51.160 23.932    21.001    26.862
+    qwen3-4b 819 48.474   45.177   51.893   39.438      36.142      42.735 12.088     9.890    14.286
+    qwen3-8b 819 52.625   49.206   56.044   37.851      34.676      41.148  9.524     7.570    11.600
+   qwen3-14b 819 61.172   57.875   64.469   30.403      27.350      33.578  8.425     6.593    10.379
+   qwen3-32b 819 77.045   74.237   79.853   15.018      12.576      17.460  7.937     6.105     9.771
+
+=== e1_orig_source: ORIG accuracy by sentence source, %
+       model             source  value     lo     hi   n
+  gemma3-12b            parseme 80.392 68.627 90.196  51
+  gemma3-12b          simidioms 72.222 68.056 76.389 432
+  gemma3-12b      uk_wiktionary 61.783 54.140 69.427 157
+  gemma3-12b uk_wiktionary_rare 75.000 68.478 80.978 184
+   gemma3-4b            parseme 49.020 35.294 62.745  51
+   gemma3-4b          simidioms 40.972 36.343 45.602 432
+   gemma3-4b      uk_wiktionary 31.210 24.204 38.854 157
+   gemma3-4b uk_wiktionary_rare 41.304 34.239 48.370 184
+    lapa-12b            parseme 78.431 66.667 88.235  51
+    lapa-12b          simidioms 65.278 60.880 69.907 432
+    lapa-12b      uk_wiktionary 59.236 51.592 66.879 157
+    lapa-12b uk_wiktionary_rare 68.478 61.413 75.543 184
+ llama3.1-8b            parseme 54.902 41.176 68.627  51
+ llama3.1-8b          simidioms 43.056 38.426 47.685 432
+ llama3.1-8b      uk_wiktionary 31.847 24.841 38.854 157
+ llama3.1-8b uk_wiktionary_rare 49.457 42.391 56.522 184
+ mamaylm-12b            parseme 84.314 74.510 94.118  51
+ mamaylm-12b          simidioms 72.454 68.287 76.620 432
+ mamaylm-12b      uk_wiktionary 61.783 54.140 69.427 157
+ mamaylm-12b uk_wiktionary_rare 68.478 61.957 75.000 184
+  mamaylm-4b            parseme 56.863 43.137 70.588  51
+  mamaylm-4b          simidioms 46.065 41.435 50.694 432
+  mamaylm-4b      uk_wiktionary 38.217 30.573 45.860 157
+  mamaylm-4b uk_wiktionary_rare 47.283 40.217 54.348 184
+mistral-nemo            parseme 56.863 43.137 70.588  51
+mistral-nemo          simidioms 38.194 33.796 42.824 432
+mistral-nemo      uk_wiktionary 30.573 23.567 37.580 157
+mistral-nemo uk_wiktionary_rare 47.283 40.217 54.348 184
+  qwen3-0.6b            parseme 13.725  5.882 23.529  51
+  qwen3-0.6b          simidioms  3.472  1.852  5.324 432
+  qwen3-0.6b      uk_wiktionary  5.732  2.548  9.554 157
+  qwen3-0.6b uk_wiktionary_rare  4.348  1.630  7.609 184
+  qwen3-1.7b            parseme 37.255 23.529 50.980  51
+  qwen3-1.7b          simidioms 21.991 18.056 25.926 432
+  qwen3-1.7b      uk_wiktionary 17.197 11.465 22.930 157
+  qwen3-1.7b uk_wiktionary_rare 25.000 19.022 31.522 184
+   qwen3-14b            parseme 82.353 70.588 92.157  51
+   qwen3-14b          simidioms 71.065 66.667 75.231 432
+   qwen3-14b      uk_wiktionary 52.866 45.223 60.510 157
+   qwen3-14b uk_wiktionary_rare 72.283 65.761 78.804 184
+   qwen3-32b            parseme 88.235 78.431 96.078  51
+   qwen3-32b          simidioms 84.954 81.481 88.426 432
+   qwen3-32b      uk_wiktionary 74.522 67.516 80.892 157
+   qwen3-32b uk_wiktionary_rare 86.957 82.065 91.848 184
+    qwen3-4b            parseme 50.980 37.255 64.706  51
+    qwen3-4b          simidioms 49.306 44.676 53.935 432
+    qwen3-4b      uk_wiktionary 42.675 35.032 50.318 157
+    qwen3-4b uk_wiktionary_rare 51.630 44.552 58.696 184
+    qwen3-8b            parseme 62.745 49.020 76.471  51
+    qwen3-8b          simidioms 53.704 48.843 58.333 432
+    qwen3-8b      uk_wiktionary 41.401 33.758 49.045 157
+    qwen3-8b uk_wiktionary_rare 58.152 51.087 65.217 184
+
+=== e2_partial_vs_syn: surprisal difference (nats), paired by idiom; > 0 = PARTIAL more surprising
+       model             measure                  contrast  value     lo    hi   n  ci_excludes_0
+   gemma3-4b post_surprisal_mean         PARTIAL - SYN_LIT  0.287  0.162 0.414 724           True
+   gemma3-4b post_surprisal_mean PARTIAL - SYN_LIT_MATCHED  0.251  0.126 0.382 735           True
+   gemma3-4b span_surprisal_mean         PARTIAL - SYN_LIT  2.073  1.857 2.294 802           True
+   gemma3-4b span_surprisal_mean PARTIAL - SYN_LIT_MATCHED  2.031  1.825 2.241 815           True
+  gemma3-12b post_surprisal_mean         PARTIAL - SYN_LIT  0.062 -0.038 0.160 724          False
+  gemma3-12b post_surprisal_mean PARTIAL - SYN_LIT_MATCHED  0.048 -0.061 0.155 735          False
+  gemma3-12b span_surprisal_mean         PARTIAL - SYN_LIT  1.560  1.400 1.722 802           True
+  gemma3-12b span_surprisal_mean PARTIAL - SYN_LIT_MATCHED  1.551  1.400 1.703 815           True
+    lapa-12b post_surprisal_mean         PARTIAL - SYN_LIT  0.046 -0.133 0.222 724          False
+    lapa-12b post_surprisal_mean PARTIAL - SYN_LIT_MATCHED  0.119 -0.044 0.284 735          False
+    lapa-12b span_surprisal_mean         PARTIAL - SYN_LIT  1.413  1.084 1.732 802           True
+    lapa-12b span_surprisal_mean PARTIAL - SYN_LIT_MATCHED  1.264  0.963 1.561 815           True
+ llama3.1-8b post_surprisal_mean         PARTIAL - SYN_LIT  0.171  0.089 0.254 724           True
+ llama3.1-8b post_surprisal_mean PARTIAL - SYN_LIT_MATCHED  0.212  0.123 0.302 735           True
+ llama3.1-8b span_surprisal_mean         PARTIAL - SYN_LIT  1.008  0.898 1.120 802           True
+ llama3.1-8b span_surprisal_mean PARTIAL - SYN_LIT_MATCHED  0.989  0.880 1.092 815           True
+  mamaylm-4b post_surprisal_mean         PARTIAL - SYN_LIT  0.083  0.011 0.155 724           True
+  mamaylm-4b post_surprisal_mean PARTIAL - SYN_LIT_MATCHED  0.079  0.009 0.150 735           True
+  mamaylm-4b span_surprisal_mean         PARTIAL - SYN_LIT  1.083  0.968 1.199 802           True
+  mamaylm-4b span_surprisal_mean PARTIAL - SYN_LIT_MATCHED  1.063  0.959 1.170 815           True
+ mamaylm-12b post_surprisal_mean         PARTIAL - SYN_LIT  0.017 -0.052 0.085 724          False
+ mamaylm-12b post_surprisal_mean PARTIAL - SYN_LIT_MATCHED  0.022 -0.049 0.097 735          False
+ mamaylm-12b span_surprisal_mean         PARTIAL - SYN_LIT  0.889  0.778 1.002 802           True
+ mamaylm-12b span_surprisal_mean PARTIAL - SYN_LIT_MATCHED  0.889  0.786 0.992 815           True
+mistral-nemo post_surprisal_mean         PARTIAL - SYN_LIT  0.136  0.067 0.205 724           True
+mistral-nemo post_surprisal_mean PARTIAL - SYN_LIT_MATCHED  0.139  0.068 0.212 735           True
+mistral-nemo span_surprisal_mean         PARTIAL - SYN_LIT  0.885  0.771 0.998 802           True
+mistral-nemo span_surprisal_mean PARTIAL - SYN_LIT_MATCHED  0.850  0.748 0.952 815           True
+  qwen3-0.6b post_surprisal_mean         PARTIAL - SYN_LIT  0.161  0.086 0.234 724           True
+  qwen3-0.6b post_surprisal_mean PARTIAL - SYN_LIT_MATCHED  0.191  0.115 0.266 735           True
+  qwen3-0.6b span_surprisal_mean         PARTIAL - SYN_LIT  0.525  0.414 0.634 802           True
+  qwen3-0.6b span_surprisal_mean PARTIAL - SYN_LIT_MATCHED  0.483  0.382 0.585 815           True
+  qwen3-1.7b post_surprisal_mean         PARTIAL - SYN_LIT  0.092 -0.026 0.196 724          False
+  qwen3-1.7b post_surprisal_mean PARTIAL - SYN_LIT_MATCHED  0.131  0.045 0.217 735           True
+  qwen3-1.7b span_surprisal_mean         PARTIAL - SYN_LIT  0.796  0.669 0.923 802           True
+  qwen3-1.7b span_surprisal_mean PARTIAL - SYN_LIT_MATCHED  0.775  0.665 0.888 815           True
+    qwen3-4b post_surprisal_mean         PARTIAL - SYN_LIT  0.173  0.083 0.265 724           True
+    qwen3-4b post_surprisal_mean PARTIAL - SYN_LIT_MATCHED  0.197  0.112 0.285 735           True
+    qwen3-4b span_surprisal_mean         PARTIAL - SYN_LIT  1.001  0.877 1.124 802           True
+    qwen3-4b span_surprisal_mean PARTIAL - SYN_LIT_MATCHED  0.927  0.813 1.041 815           True
+    qwen3-8b post_surprisal_mean         PARTIAL - SYN_LIT  0.098  0.036 0.159 724           True
+    qwen3-8b post_surprisal_mean PARTIAL - SYN_LIT_MATCHED  0.153  0.092 0.214 735           True
+    qwen3-8b span_surprisal_mean         PARTIAL - SYN_LIT  0.689  0.572 0.805 802           True
+    qwen3-8b span_surprisal_mean PARTIAL - SYN_LIT_MATCHED  0.646  0.537 0.756 815           True
+   qwen3-14b post_surprisal_mean         PARTIAL - SYN_LIT  0.018 -0.085 0.125 724          False
+   qwen3-14b post_surprisal_mean PARTIAL - SYN_LIT_MATCHED  0.133  0.033 0.234 735           True
+   qwen3-14b span_surprisal_mean         PARTIAL - SYN_LIT  0.747  0.619 0.875 802           True
+   qwen3-14b span_surprisal_mean PARTIAL - SYN_LIT_MATCHED  0.724  0.609 0.842 815           True
+   qwen3-32b post_surprisal_mean         PARTIAL - SYN_LIT  0.025 -0.077 0.126 724          False
+   qwen3-32b post_surprisal_mean PARTIAL - SYN_LIT_MATCHED  0.107  0.007 0.206 735           True
+   qwen3-32b span_surprisal_mean         PARTIAL - SYN_LIT  0.849  0.725 0.971 802           True
+   qwen3-32b span_surprisal_mean PARTIAL - SYN_LIT_MATCHED  0.822  0.702 0.943 815           True
+
+=== e3_right: right context: share of idioms (%) where A is closer to ORIG than B, cosine averaged over layers at depth 0.3-0.7
+       model                    contrast  value     lo     hi   n  mean_share_over_band_layers  max_share_rel_depth  max_share  tie_share_in_band  gap_cos_band
+   gemma3-4b SYN_LIT closer than ANT_LIT 77.131 73.864 80.256 704                       75.235                0.441     76.847              0.011         0.000
+   gemma3-4b SYN_LIT closer than PARTIAL 12.845 10.359 15.331 724                       12.893                1.000     16.022              0.011        -0.000
+   gemma3-4b    SYN_LIT closer than RAND 90.261 88.066 92.455 729                       89.585                0.471     91.427              0.042         0.000
+  gemma3-12b SYN_LIT closer than ANT_LIT 85.227 82.528 87.784 704                       84.618                0.542     86.648              0.022         0.000
+  gemma3-12b SYN_LIT closer than PARTIAL 11.740  9.392 14.088 724                       12.387                0.083     15.746              0.015        -0.000
+  gemma3-12b    SYN_LIT closer than RAND 94.513 92.730 96.159 729                       94.203                0.396     95.336              0.000         0.001
+    lapa-12b SYN_LIT closer than ANT_LIT 90.909 88.778 92.898 704                       89.982                0.479     92.188              0.015         0.000
+    lapa-12b SYN_LIT closer than PARTIAL 16.713 13.950 19.475 724                       16.625                0.062     20.304              0.044        -0.000
+    lapa-12b    SYN_LIT closer than RAND 97.805 96.708 98.903 729                       97.910                0.354     98.354              0.007         0.002
+ llama3.1-8b SYN_LIT closer than ANT_LIT 79.261 76.278 82.244 704                       78.125                0.469     80.540              0.000         0.017
+ llama3.1-8b SYN_LIT closer than PARTIAL  8.287  6.354 10.359 724                        9.031                0.938     11.602              0.000        -0.037
+ llama3.1-8b    SYN_LIT closer than RAND 89.849 87.654 92.044 729                       89.322                0.562     90.123              0.000         0.058
+  mamaylm-4b SYN_LIT closer than ANT_LIT 85.369 82.812 87.926 704                       83.064                0.500     87.358              0.044         0.000
+  mamaylm-4b SYN_LIT closer than PARTIAL 16.022 13.536 18.785 724                       15.401                0.088     21.823              0.053        -0.000
+  mamaylm-4b    SYN_LIT closer than RAND 95.336 93.690 96.845 729                       95.368                0.382     96.159              0.000         0.001
+ mamaylm-12b SYN_LIT closer than ANT_LIT 90.483 88.352 92.614 704                       89.522                0.479     93.040              0.052         0.000
+ mamaylm-12b SYN_LIT closer than PARTIAL 15.055 12.431 17.680 724                       15.084                0.062     19.337              0.044        -0.000
+ mamaylm-12b    SYN_LIT closer than RAND 96.159 94.787 97.531 729                       96.271                0.354     96.982              0.007         0.001
+mistral-nemo SYN_LIT closer than ANT_LIT 74.574 71.307 77.699 704                       73.981                0.450     75.426              0.234         0.003
+mistral-nemo SYN_LIT closer than PARTIAL 14.503 12.017 17.127 724                       14.872                0.025     25.691              0.138        -0.007
+mistral-nemo    SYN_LIT closer than RAND 82.990 80.247 85.734 729                       83.555                0.950     90.398              0.226         0.012
+  qwen3-0.6b SYN_LIT closer than ANT_LIT 58.665 55.114 62.358 704                       58.264                0.714     60.085              0.000         0.002
+  qwen3-0.6b SYN_LIT closer than PARTIAL  4.558  3.039  6.077 724                        5.010                0.036     12.155              0.000        -0.015
+  qwen3-0.6b    SYN_LIT closer than RAND 69.273 65.981 72.565 729                       69.211                0.964     71.468              0.000         0.006
+  qwen3-1.7b SYN_LIT closer than ANT_LIT 61.932 58.381 65.483 704                       60.912                0.393     62.074              0.000         0.003
+  qwen3-1.7b SYN_LIT closer than PARTIAL  2.901  1.796  4.144 724                        3.692                0.036     10.497              0.000        -0.022
+  qwen3-1.7b    SYN_LIT closer than RAND 76.818 73.800 79.835 729                       75.920                0.250     77.366              0.000         0.012
+    qwen3-4b SYN_LIT closer than ANT_LIT 65.767 62.216 69.176 704                       65.047                0.667     68.182              0.000         0.005
+    qwen3-4b SYN_LIT closer than PARTIAL  5.387  3.867  7.044 724                        6.252                0.028     18.785              0.000        -0.026
+    qwen3-4b    SYN_LIT closer than RAND 82.442 79.698 85.048 729                       80.741                0.389     82.442              0.000         0.020
+    qwen3-8b SYN_LIT closer than ANT_LIT 65.625 62.074 69.034 704                       64.763                0.444     66.761              0.000         0.003
+    qwen3-8b SYN_LIT closer than PARTIAL  2.901  1.796  4.144 724                        3.564                0.028     12.293              0.000        -0.022
+    qwen3-8b    SYN_LIT closer than RAND 85.871 83.265 88.340 729                       84.655                0.583     85.322              0.000         0.016
+   qwen3-14b SYN_LIT closer than ANT_LIT 69.744 66.335 73.153 704                       68.453                0.625     71.875              0.008         0.006
+   qwen3-14b SYN_LIT closer than PARTIAL  5.249  3.729  6.906 724                        7.491                0.800     10.912              0.000        -0.023
+   qwen3-14b    SYN_LIT closer than RAND 85.460 82.853 88.066 729                       84.152                0.625     85.734              0.000         0.026
+   qwen3-32b SYN_LIT closer than ANT_LIT 74.432 71.165 77.557 704                       74.426                0.750     79.403              0.000         0.016
+   qwen3-32b SYN_LIT closer than PARTIAL  6.768  4.972  8.702 724                        7.370                1.000     12.707              0.000        -0.038
+   qwen3-32b    SYN_LIT closer than RAND 88.203 85.871 90.535 729                       87.040                0.578     89.712              0.000         0.048
