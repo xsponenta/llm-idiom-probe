@@ -1,0 +1,9 @@
+# dataset pipeline (build_dataset.py, idiom_sources.py, substitutions.py, labeling.py, evaluate.py)
+# experiments have their own list: experiments/requirements.txt
+pandas
+pyarrow
+numpy
+requests
+pymorphy3
+pymorphy3-dicts-uk
+spacy

@@ -1,77 +1,77 @@
 # llm-idiom-probe
 
-Як мовні моделі розуміють українські фразеологізми: чи відрізняють вони переносне вживання від буквального, і де
-в моделі ця різниця видна.
+**Чи розуміють великі мовні моделі українські фразеологізми?**
 
-Основа — датасет мінімальних пар: 824 ідіоми в реченнях. У кожній парі змінюється або сама ідіома (синонім,
-антонім, випадкові слова), або контекст навколо неї (нейтральне речення, буквальне вживання тих самих слів).
-На ньому порівнюються 13 відкритих моделей від 0.6B до 32B, серед них українські адаптації MamayLM і Lapa.
+Датасет мінімальних пар (824 ідіоми, 8 717 варіантів речень) і чотири експерименти на 13 відкритих моделях
+(0.6B–32B, серед них українські MamayLM і Lapa): чи вибирає модель правильне значення ідіоми, чи відрізняє
+переносне вживання від буквального і де в моделі цю різницю видно.
 
-## Що вже відомо
+Результати з довірчими інтервалами: [experiments/RESULTS.md](experiments/RESULTS.md).
 
-- **Поведінка (E1).** Точність вибору значення ідіоми зростає з розміром: Qwen3 0.6B → 32B дає 5% → 84%.
-  Українська адаптація допомагає на 4B (MamayLM-4B проти Gemma3-4B: +5.8 п.п., 95% ДІ [+2.4, +9.3]), а на 12B
-  виграшу не дає. Помилки здебільшого буквальні: 76–86% хибних відповідей.
-- **Варіанти й контекст підказують відповідь.** У 4B-моделей ідіома в нейтральному реченні дає лише на 3–10 п.п.
-  більше «переносних» відповідей, ніж випадкові слова на її місці. У Qwen3-32B — на 37 п.п.
-- **Внутрішні стани (E2–E4).** Модель кодує вживання понад слова контексту (+0.06–0.11 AUC), але не лише в токенах
-  самої ідіоми.
-- **Зсув активацій** у напрямку «переносне − буквальне» парну метрику не покращив.
-- **Підказка в промпті** покращує її на 4–9 п.п.
+## Встановлення
 
-Усі цифри з довірчими інтервалами зібрано в [experiments/RESULTS.md](experiments/RESULTS.md).
+Python 3.11.
+
+```bash
+git clone https://github.com/xsponenta/llm-idiom-probe && cd llm-idiom-probe
+python -m venv .venv
+.venv/bin/pip install -r experiments/requirements.txt   # експерименти й аналіз
+```
+
+Для збирання датасету додатково:
+
+```bash
+.venv/bin/pip install -r requirements.txt
+.venv/bin/python -m spacy download uk_core_news_md
+.venv/bin/python -m spacy download en_core_web_sm
+```
+
+## Дані
+
+| Що | Де |
+|---|---|
+| Датасет `substitutions_v1.parquet` | у git не входить (ліцензія SimIdioms: лише академічне використання). Покласти в `data/processed/` або зібрати за [DATASET.md](DATASET.md) |
+| Джерела ідіом | [SimIdioms](https://huggingface.co/datasets/KSE-RESEARCH-Group/sim-idioms), uk.wiktionary, [PARSEME 2.0](https://gitlab.com/parseme/sharedtask-data) |
+| Відповіді й метрики 13 моделей | `data/results/gpu/` (у git) |
+| Приховані стани моделей (101 ГБ) | HF [`KOTAYE/llm-idiom-probe-activations`](https://huggingface.co/datasets/KOTAYE/llm-idiom-probe-activations) |
+
+## Запуск
+
+Таблиці й графіки з готових результатів (CPU, до хвилини, датасет не потрібен):
+
+```bash
+.venv/bin/python experiments/analyze.py   # E1–E4 -> data/results/gpu/summary/
+.venv/bin/python experiments/stats.py     # довірчі інтервали, контролі, зсув -> summary/stats/
+```
+
+Прогін моделей (GPU від 48 ГБ, потрібен датасет), спершу швидкий тест:
+
+```bash
+python experiments/behavioral.py --models qwen3-0.6b --limit-items 20
+python experiments/lm_probe.py   --models qwen3-0.6b --limit-items 20
+bash experiments/run_all.sh       # усі моделі, E1–E4
+bash experiments/run_ctrl.sh      # контрольні питання і зсув активацій
+```
+
+Подробиці GPU-прогону: [experiments/README_VAST.md](experiments/README_VAST.md).
+Збирання датасету крок за кроком: [DATASET.md](DATASET.md).
 
 ## Структура
 
 | Шлях | Що там |
 |---|---|
-| [DATASET.md](DATASET.md) | Датасет: умови, джерела, ліцензії, як відтворити, контроль якості |
-| `build_dataset.py`, `idiom_sources.py`, `kobza_mine.py`, `substitutions.py` | Збирання датасету (див. DATASET.md) |
-| `labeling.py`, `agent_label.py` | Розмітка: люди в терміналі та LLM-анотатори через OpenRouter |
-| `evaluate.py` | E1 через API (OpenRouter), для закритих моделей |
-| `prompts/` | Промпти генерації замін і контекстів |
-| [experiments/](experiments/) | GPU-експерименти E1–E4, статистика, зсув активацій |
-| [experiments/RESULTS.md](experiments/RESULTS.md) | **Результати**: з цього файлу варто починати |
-| [experiments/README_VAST.md](experiments/README_VAST.md) | Як запустити все на орендованому GPU (Vast.ai) |
-| `data/results/gpu/` | Результати 13 моделей (у git): відповіді E1, сюрпризали й косинуси E2–E3, зведені таблиці й графіки |
-| HF [`KOTAYE/llm-idiom-probe-activations`](https://huggingface.co/datasets/KOTAYE/llm-idiom-probe-activations) | Усі приховані стани (101 ГБ, bf16): для кожного варіанта, шару й пулінгу |
+| `data_first_touch.ipynb`, `idiom_dataset_builder.ipynb` | Завантаження сирих даних і перший перегляд |
+| `build_dataset.py`, `idiom_sources.py`, `substitutions.py`, `kobza_mine.py` | Збирання датасету |
+| `labeling.py`, `agent_label.py` | Розмітка: люди в терміналі та LLM-анотатори |
+| `prompts/` | Промпти генерації варіантів |
+| `evaluate.py` | E1 через API (OpenRouter) |
+| `experiments/behavioral.py` | E1: вибір значення ідіоми (T1) і «чи те саме значення» (T2) |
+| `experiments/lm_probe.py` | E2 сюрпризал, E3 косинус по шарах, E4 лінійні проби |
+| `experiments/questions_ctrl.py` | Контрольні питання E1 |
+| `experiments/directions.py`, `steer.py` | Зсув активацій «переносне − буквальне» |
+| `experiments/analyze.py`, `stats.py`, `e4_increment.py` | Аналіз і статистика |
+| `experiments/*.sh`, `run_parallel.py` | Запуск на GPU |
 
-### Експерименти
+## Автори
 
-| Скрипт | Що робить | Де працює |
-|---|---|---|
-| `behavioral.py` | E1: T1 (значення ідіоми, 6 варіантів) і T2 (чи збігається значення), за ймовірністю наступного токена | GPU |
-| `lm_probe.py` | E2 (сюрпризал), E3 (косинус до ORIG по шарах), E4 (лінійні проби) за один прохід | GPU |
-| `analyze.py` | Зведені таблиці й графіки з результатів | CPU, хвилини |
-| `stats.py` | Бутстреп-ДІ по ідіомах, парні різниці, контролі, людська база, аналіз зсуву | CPU, < 1 хв, без torch |
-| `questions_ctrl.py` | Контрольні питання E1-T1: NEUTRAL_RAND, усі циклічні перестановки варіантів, «лише варіанти» | CPU |
-| `directions.py` | Напрямки «переносне − буквальне», вибір шарів і контроль E4 на контексті, з активацій HF | CPU, ~5 ГБ на модель |
-| `steer.py` | Зсув активацій під час відповіді на E1-T1 | GPU |
-| `e4_increment.py` | Що стан спану додає понад слова контексту (проби E4) | CPU |
-| `run_parallel.py` | Контрольні питання й зсув на будь-якій кількості GPU | GPU |
-| `run_ctrl.sh` | Уся наступна GPU-сесія: контрольні питання на 7 моделях, зсув (`run_steer.sh`) і `stats.py` | GPU |
-
-## Як запустити
-
-```bash
-python -m venv .venv && .venv/bin/pip install -r experiments/requirements.txt
-
-# аналіз готових результатів (CPU)
-.venv/bin/python experiments/analyze.py
-.venv/bin/python experiments/stats.py
-
-# напрямки для зсуву й контроль E4 (завантажує активації з HF у data/acts/)
-.venv/bin/python experiments/directions.py --models gemma3-4b qwen3-4b
-```
-
-Датасет (`data/processed/substitutions_v1.parquet`) у git не входить (частина джерел має ліцензію лише для
-академічного використання, див. DATASET.md). Його треба покласти в `data/processed/` вручну або зібрати заново за
-інструкцією в DATASET.md. GPU-прогони описано в [experiments/README_VAST.md](experiments/README_VAST.md).
-
-## Стан роботи
-
-- [x] Датасет v1, E1–E4 на 13 моделях
-- [x] Довірчі інтервали, парні різниці, контроль E4 на контексті
-- [x] Контрольні питання E1-T1, людська розмітка T1 (`labeling.py`, завдання `t1_human`), напрямки для зсуву
-- [x] GPU-сесія: контрольні питання, зсув активацій, підказка в промпті
-- [ ] Людська база T1: 2–3 учасники, 140 питань
+Станіслав Вус, Едвард Студент, Ігор Іванишин, Руслан Довгай, Віктор Сиротюк

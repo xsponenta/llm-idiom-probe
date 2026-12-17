@@ -17,7 +17,8 @@ __pycache__/
 *.pdf
 *.png
 !data/results/gpu/summary/*.png
-2026_*_this_session_is_being_continued*.txt
+/*.txt
+!/requirements.txt
 substitutions_v1.csv
 *.log
 # run_parallel.py: per-shard outputs (merged into the usual files) and the steer_config lock

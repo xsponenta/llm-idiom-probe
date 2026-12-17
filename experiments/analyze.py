@@ -290,7 +290,11 @@ def e4(tag: str, folds: int = 5) -> None:
             curves[(d.name, pos_cond)] = aucs
             put(d.name, **{f"e4_{pos_cond}_vs_LIT_best_auc": aucs[best], f"e4_{pos_cond}_vs_LIT_best_rel_depth":
                            best / n_layers})
-    if not results:
+    if not results:                        # no activations here (they are on HF, not in git): keep the saved E4 numbers
+        saved = SUMMARY / f"e4_probe{tag}.csv"
+        for r in (pd.read_csv(saved).itertuples() if saved.exists() else []):
+            pos = r.contrast.split()[0]
+            put(r.model, **{f"e4_{pos}_vs_LIT_best_auc": r.best_auc, f"e4_{pos}_vs_LIT_best_rel_depth": r.best_rel_depth})
         return
     save(pd.DataFrame(results).set_index(["model", "contrast"]), f"e4_probe{tag}")
     fig, axes = plt.subplots(1, 2, figsize=(11, 4), sharey=True)
